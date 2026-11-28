@@ -85,37 +85,40 @@ import SwiftData
         let start = calendar.startOfDay(for: date)
         var available = Set(stories.map(\.id))
         let previousCompletion = Set(available.filter { records[$0]?.lastCompletion.map { $0 < start } == true })
-        if let legacy = try pick(for: day, in: context), legacy.isRevision == nil,
+        if let legacy = try pick(for: day, in: context), legacy.isRevision == nil, legacy.isLocked != true,
            previousCompletion.contains(legacy.storyID), previousCompletion != available,
            stories.contains(where: { records[$0.id]?.completed != true }) {
             available.remove(legacy.storyID)
         }
         let introducedToday = Set(planner.cardsIntroducedToday.map(\.id))
-        let lessonIDs = introducedToday.union(planner.newCards.map(\.id))
-        func recommend(previousID: String?, lesson: Set<String>) -> ReadingRecommendationEngine.Recommendation? {
+        let plannedIDs = Set(planner.newCards.map(\.id))
+        func recommend(previousID: String?) -> ReadingRecommendationEngine.Recommendation? {
             ReadingRecommendationEngine.recommend(
                 stories: stories.filter { available.contains($0.id) }, statuses: planner.status, progress: progress,
                 recalls: recalls, records: records, at: date, calendar: calendar, previousStoryID: previousID, passageIndex: passageIndex,
-                lessonIDs: lesson
+                lessonIDs: plannedIDs, introducedToday: introducedToday
             )
         }
         let existingID = try pick(for: day, in: context)?.storyID
         let id = try dailyStoryID(at: date, calendar: calendar, availableIDs: available, in: context) {
-            recommend(previousID: $0, lesson: lessonIDs)?.storyID
+            recommend(previousID: $0)?.storyID
         }
         guard let id, let assignment = try pick(for: day, in: context) else { return nil }
-        if planner.reachedGoalToday, assignment.isLocked != true {
-            if existingID == id, !previousCompletion.contains(id), records[id]?.read != true,
-               let candidate = recommend(previousID: try previousStoryID(at: date, calendar: calendar, in: context),
-                                         lesson: introducedToday),
-               candidate.storyID != id, records[candidate.storyID]?.completed != true,
-               let current = stories.first(where: { $0.id == id }),
-               candidate.lessonOverlap >
-                passageIndex.familiarity(for: current, encountered: introducedToday).familiarPassageIDs.count {
+        if existingID == id, assignment.isLocked != true,
+           records[id]?.lastCompletion.map({ (start...date).contains($0) }) != true,
+           !introducedToday.isEmpty || !plannedIDs.isEmpty,
+           let candidate = recommend(previousID: try previousStoryID(at: date, calendar: calendar, in: context)),
+           candidate.storyID != id, let current = stories.first(where: { $0.id == id }) {
+            let passageIDs = Set(passageIndex.matches(for: current).map(\.id))
+            let vocabularySize = progress.values.count { $0.introduced <= date }
+            let level = ReadingLevel.suitableLevel(for: vocabularySize)
+            let currentOverlap = current.level.beginnerPriority >= level.beginnerPriority
+                ? (passageIDs.intersection(introducedToday).count, passageIDs.intersection(plannedIDs).count)
+                : (0, 0)
+            if (candidate.lessonOverlap, candidate.plannedOverlap) > currentOverlap {
                 assignment.storyID = candidate.storyID
-                assignment.isRevision = false
+                assignment.isRevision = previousCompletion.contains(candidate.storyID)
             }
-            assignment.isLocked = true
         }
         if assignment.isRevision == nil {
             assignment.isRevision = previousCompletion.contains(assignment.storyID)

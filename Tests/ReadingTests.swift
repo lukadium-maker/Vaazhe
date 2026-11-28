@@ -284,6 +284,15 @@ final class ReadingTests: XCTestCase {
             progress: progress, recalls: [], records: [:], at: date, calendar: calendar, passageIndex: index,
             lessonIDs: lessonIDs)?.storyID, breakfast.id)
 
+        for id in reinforced { progress[id] = .init(introduced: date, due: date) }
+        let partialProgress = progress
+        let partial = StudyPlanner(cards: cards, progress: partialProgress, goal: 10, at: date, calendar: calendar)
+        XCTAssertFalse(partial.reachedGoalToday)
+        XCTAssertEqual(ReadingRecommendationEngine.recommend(stories: candidates, statuses: partial.status,
+            progress: partialProgress, recalls: [], records: [:], at: date, calendar: calendar,
+            previousStoryID: breakfast.id, passageIndex: index, lessonIDs: Set(train.targetWordIds),
+            introducedToday: reinforced)?.storyID, breakfast.id)
+
         for id in lessonIDs { progress[id] = .init(introduced: date, due: date) }
         let after = StudyPlanner(cards: cards, progress: progress, goal: 10, at: date, calendar: calendar)
         XCTAssertTrue(after.reachedGoalToday)
@@ -296,10 +305,14 @@ final class ReadingTests: XCTestCase {
             if opened {
                 try ReadingStore.lockDailyStory(train.id, at: date, calendar: calendar, in: context)
             }
+            let partialPick = try ReadingStore.dailyAssignment(stories: candidates, planner: partial,
+                progress: partialProgress, recalls: [], records: [:], at: date, calendar: calendar,
+                in: context, passageIndex: index)
+            XCTAssertEqual(partialPick?.storyID, opened ? train.id : breakfast.id)
             let pick = try ReadingStore.dailyAssignment(stories: candidates, planner: after, progress: progress,
                 recalls: [], records: [:], at: date, calendar: calendar, in: context, passageIndex: index)
             XCTAssertEqual(pick?.storyID, opened ? train.id : breakfast.id)
-            XCTAssertEqual(pick?.isLocked, true)
+            XCTAssertEqual(pick?.isLocked == true, opened)
         }
     }
 
@@ -429,6 +442,7 @@ final class ReadingTests: XCTestCase {
                 recalls: [], records: [:], at: date, calendar: calendar, in: context, passageIndex: index)?.storyID
         }
         XCTAssertEqual(try assign([:], date: now), train.id)
+        try ReadingStore.lockDailyStory(train.id, at: now, calendar: calendar, in: context)
         let nextDay = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: now))
         let known = Dictionary(uniqueKeysWithValues: cards.filter {
             ["father", "table", "laugh"].contains($0.word)

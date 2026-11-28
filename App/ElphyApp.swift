@@ -219,7 +219,8 @@ struct Library: View {
         }
         .onChange(of: events.first?.attemptID) { _, _ in refreshClock() }
         .onChange(of: dailyProgress) { previous, current in
-            if session == nil, reading == nil, current.reachedGoal(since: previous) {
+            if selection == .today, session == nil, reading == nil, current.day == previous.day,
+               current.count != previous.count || current.configuredGoal != previous.configuredGoal {
                 refreshDailyReading(at: clock.now, calendar: clock.calendar)
             }
             guard presentedStudyMode == .scheduled || clock.isSimulating,
