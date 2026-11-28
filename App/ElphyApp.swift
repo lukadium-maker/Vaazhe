@@ -113,7 +113,10 @@ struct Library: View {
     @Query(sort: \ReviewEvent.date, order: .reverse) private var events: [ReviewEvent]
     @AppStorage("dailyGoal") private var goal = DailyGoal.defaultValue
     @AppStorage("lastCelebratedLearningDay") private var lastCelebratedLearningDay = ""
+    @AppStorage("hasFinishedIntroduction") private var hasFinishedIntroduction = false
     @State private var selection: Destination = .today
+    @State private var showsIntroduction = false
+    @State private var startsLessonAfterIntroduction = false
     @State private var session: StudyPlan?
     @State private var presentedStudyMode: StudyPlan.Mode?
     @State private var quiz: QuizPresentation?
@@ -144,7 +147,8 @@ struct Library: View {
         if showsDeveloperMenu || developerMenuIsOnScreen { return false }
         #endif
         return selection == .today && scenePhase == .active && session == nil
-            && presentedStudyMode == nil && quiz == nil && reading == nil && !showsPlayground
+            && presentedStudyMode == nil && quiz == nil && reading == nil
+            && !showsPlayground && !showsIntroduction
     }
 
     var body: some View {
@@ -166,9 +170,25 @@ struct Library: View {
                                                   count: planner.introducedToday, target: planner.effectiveGoal,
                                                   configuredGoal: DailyGoal.preferred(goal))
         let canCelebrate = pendingGoalDay == day.key && planner.reachedGoalToday && todayIsVisible
+        let canShowIntroduction = todayIsVisible && !hasFinishedIntroduction
 
         let introducedToday = Set(planner.cardsIntroducedToday.map(\.id))
         tabs(at: now, index: index, planner: planner, day: day, dailyProgress: dailyProgress)
+        .fullScreenCover(isPresented: $showsIntroduction, onDismiss: {
+            guard startsLessonAfterIntroduction else { return }
+            startsLessonAfterIntroduction = false
+            startNextAction()
+        }) {
+            LearningIntroduction(canStartLesson: planner.dailyPlan != nil) { startLesson in
+                hasFinishedIntroduction = true
+                startsLessonAfterIntroduction = startLesson
+                showsIntroduction = false
+            }
+        }
+        .task(id: canShowIntroduction) {
+            guard canShowIntroduction, !Task.isCancelled else { return }
+            showsIntroduction = true
+        }
         .sheet(isPresented: $showsPlayground) { playground }
         .sheet(item: $session, onDismiss: {
             presentedStudyMode = nil
@@ -199,11 +219,12 @@ struct Library: View {
                           startSimulation: startSimulation, onReadingChange: {
                 readingRevision += 1
                 if selection == .today { refreshDailyReading(at: clock.now, calendar: clock.calendar) }
-            }, onProgressReset: {
+            }, onProgressReset: { isFullReset in
                 goalCelebration = nil
                 pendingGoalDay = nil
                 clearReading()
                 readingRevision += 1
+                if isFullReset { resetIntroduction() }
             })
             .onAppear { developerMenuIsOnScreen = true }
         }
@@ -313,10 +334,20 @@ struct Library: View {
     private var settings: some View {
         #if DEBUG
         SettingsView(states: states, events: events, readingContainer: readingContainer,
-                     onReadingReset: clearReading, openDeveloperMenu: { showsDeveloperMenu = true })
+                     onReadingReset: clearReading, onProgressReset: resetIntroduction,
+                     openDeveloperMenu: { showsDeveloperMenu = true })
         #else
-        SettingsView(states: states, events: events, readingContainer: readingContainer, onReadingReset: clearReading)
+        SettingsView(states: states, events: events, readingContainer: readingContainer,
+                     onReadingReset: clearReading, onProgressReset: resetIntroduction)
         #endif
+    }
+
+    private func resetIntroduction() {
+        goalCelebration = nil
+        pendingGoalDay = nil
+        lastCelebratedLearningDay = ""
+        selection = .today
+        hasFinishedIntroduction = false
     }
 
     private func clearReading() {

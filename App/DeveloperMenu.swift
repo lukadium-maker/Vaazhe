@@ -9,7 +9,7 @@ struct DeveloperMenu: View {
     let readingContainer: ModelContainer?
     let startSimulation: (Bool) throws -> Void
     let onReadingChange: () -> Void
-    let onProgressReset: () -> Void
+    let onProgressReset: (Bool) -> Void
 
     @Environment(AppClock.self) private var clock
     @Environment(\.dismiss) private var dismiss
@@ -311,7 +311,7 @@ struct DeveloperMenu: View {
                         try clock.simulation?.resetProgress()
                     }
                     refreshReading()
-                    onProgressReset()
+                    onProgressReset(action == .all)
                 }
             }
         case .exit:
