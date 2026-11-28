@@ -1,6 +1,6 @@
 # Elphy
 
-Elphy is an offline English vocabulary and reading app for Persian-speaking learners. It is built with SwiftUI and SwiftData for **iPhone on iOS 18 or later**. The app bundles **300 English–Persian vocabulary cards**, **30 illustrated stories** with optional Persian translations, and **214 curated sentence-completion prompts**. The interface uses Persian right-to-left layout and left-to-right English text.
+Elphy is an offline English vocabulary and reading app for Persian-speaking learners. It is built with SwiftUI and SwiftData for **iPhone on iOS 18 or later**. The app bundles **300 English–Persian vocabulary cards**, **42 illustrated stories** with optional Persian translations, and **214 curated sentence-completion prompts**. The interface uses Persian right-to-left layout and left-to-right English text.
 
 ## Run locally
 
@@ -62,5 +62,5 @@ Simulated activity uses separate data and settings. Exit simulation to return to
 ## Updating bundled content
 
 - **Vocabulary** lives in [`App/vocabulary.json`](App/vocabulary.json). Keep a card’s ID when editing its wording or example. Assign a new ID if the headword or teaching sense changes.
-- **Stories** live in [`App/elfy-reading-stories-20.json`](App/elfy-reading-stories-20.json). This resource keeps its original filename and now contains 30 stories. Keep story IDs stable to preserve reading progress. Ensure that each target ID exists in the deck and that the target or a recognized inflection appears in the English passage. Check each quiz against the passage.
+- **Stories** live in [`App/elfy-reading-stories-20.json`](App/elfy-reading-stories-20.json). This resource keeps its original filename and now contains 42 stories. Keep story IDs stable to preserve reading progress. Ensure that each target ID exists in the deck and that the target or a recognized inflection appears in the English passage. Check each quiz against the passage.
 - **Sentence Completion** prompts in [`App/PracticeCloze.swift`](App/PracticeCloze.swift) match exact catalog examples. If an example changes, review the answer form and distractors before updating its prompt.

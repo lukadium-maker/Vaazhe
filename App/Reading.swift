@@ -49,7 +49,10 @@ enum ReadingCover {
         "elfy-reading-11", "elfy-reading-12", "elfy-reading-13", "elfy-reading-14", "elfy-reading-15",
         "elfy-reading-16", "elfy-reading-17", "elfy-reading-18", "elfy-reading-19", "elfy-reading-20",
         "elfy-reading-21", "elfy-reading-22", "elfy-reading-23", "elfy-reading-24", "elfy-reading-25",
-        "elfy-reading-26", "elfy-reading-27", "elfy-reading-28", "elfy-reading-29", "elfy-reading-30"
+        "elfy-reading-26", "elfy-reading-27", "elfy-reading-28", "elfy-reading-29", "elfy-reading-30",
+        "elfy-reading-31", "elfy-reading-32", "elfy-reading-33", "elfy-reading-34", "elfy-reading-35",
+        "elfy-reading-36", "elfy-reading-37", "elfy-reading-38", "elfy-reading-39", "elfy-reading-40",
+        "elfy-reading-41", "elfy-reading-42"
     ]
 
     static func assetName(for storyID: String) -> String? {
