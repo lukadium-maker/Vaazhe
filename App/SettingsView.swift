@@ -9,6 +9,7 @@ struct SettingsView: View {
     let events: [ReviewEvent]
     let readingContainer: ModelContainer?
     let onReadingReset: () -> Void
+    let onProgressReset: () -> Void
     @Environment(\.modelContext) private var context
     @Environment(AppClock.self) private var clock
     @AppStorage("dailyGoal") private var goal = DailyGoal.defaultValue
@@ -97,7 +98,7 @@ struct SettingsView: View {
             .confirmationDialog("پیشرفت یادگیری و داستان‌خوانی پاک شود؟", isPresented: $confirming, titleVisibility: .visible) {
                 Button("پاک کردن پیشرفت", role: .destructive) { reset() }
             } message: {
-                Text("مرورها، وضعیت مطالعه و امتیاز آزمون‌های داستان‌ها پاک می‌شوند. واژه‌های شخصی‌ات حفظ می‌شوند.")
+                Text("مرورها، وضعیت مطالعه و امتیاز آزمون‌های داستان‌ها پاک می‌شوند. واژه‌های شخصی‌ات حفظ می‌شوند و راهنمای شروع دوباره نمایش داده می‌شود.")
             }
             .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button("باشه", role: .cancel) { message = nil }
@@ -154,7 +155,10 @@ struct SettingsView: View {
         onReadingReset()
         for state in states { context.delete(state) }
         for event in events { context.delete(event) }
-        do { try ReviewStore.save(context) }
+        do {
+            try ReviewStore.save(context)
+            onProgressReset()
+        }
         catch { message = "پیشرفت داستان‌خوانی پاک شد، اما پاک کردن مرور واژه‌ها ممکن نشد. دوباره امتحان کن." }
     }
 }

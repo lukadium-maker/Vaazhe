@@ -31,6 +31,7 @@
 		000000000000000000000227 /* elfy-reading-stories-20.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000226 /* elfy-reading-stories-20.json */; };
 		000000000000000000000229 /* ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000228 /* ReadingTests.swift */; };
 		00000000000000000000022B /* TodayDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000022A /* TodayDashboard.swift */; };
+		00000000000000000000022D /* LearningIntroduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000022C /* LearningIntroduction.swift */; };
 		000000000000000000000461 /* AppClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000460 /* AppClock.swift */; };
 		000000000000000000000463 /* DeveloperSimulation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000462 /* DeveloperSimulation.swift */; };
 		000000000000000000000465 /* DeveloperMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000464 /* DeveloperMenu.swift */; };
@@ -81,6 +82,7 @@
 		000000000000000000000226 /* elfy-reading-stories-20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "elfy-reading-stories-20.json"; sourceTree = "<group>"; };
 		000000000000000000000228 /* ReadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingTests.swift; sourceTree = "<group>"; };
 		00000000000000000000022A /* TodayDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayDashboard.swift; sourceTree = "<group>"; };
+		00000000000000000000022C /* LearningIntroduction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningIntroduction.swift; sourceTree = "<group>"; };
 		000000000000000000000460 /* AppClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppClock.swift; sourceTree = "<group>"; };
 		000000000000000000000462 /* DeveloperSimulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperSimulation.swift; sourceTree = "<group>"; };
 		000000000000000000000464 /* DeveloperMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperMenu.swift; sourceTree = "<group>"; };
@@ -105,6 +107,7 @@
 				000000000000000000000005 /* Storage.swift */,
 				000000000000000000000006 /* StudyView.swift */,
 				00000000000000000000022A /* TodayDashboard.swift */,
+				00000000000000000000022C /* LearningIntroduction.swift */,
 				000000000000000000000460 /* AppClock.swift */,
 				000000000000000000000462 /* DeveloperSimulation.swift */,
 				000000000000000000000464 /* DeveloperMenu.swift */,
@@ -265,6 +268,7 @@
 				000000000000000000000010 /* Storage.swift in Sources */,
 				000000000000000000000011 /* StudyView.swift in Sources */,
 				00000000000000000000022B /* TodayDashboard.swift in Sources */,
+				00000000000000000000022D /* LearningIntroduction.swift in Sources */,
 				000000000000000000000461 /* AppClock.swift in Sources */,
 				000000000000000000000463 /* DeveloperSimulation.swift in Sources */,
 				000000000000000000000465 /* DeveloperMenu.swift in Sources */,
