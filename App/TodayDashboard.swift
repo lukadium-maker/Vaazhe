@@ -1,5 +1,58 @@
 import SwiftUI
 
+struct TodayActivityHeading: View {
+    enum Icon {
+        case book
+        case puzzle
+    }
+
+    let title: String
+    let icon: Icon
+    let todayIsVisible: Bool
+    @Binding var hasPlayed: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var headingIsVisible = false
+    @State private var animationTrigger = false
+
+    private var shouldPlay: Bool {
+        todayIsVisible && headingIsVisible && !hasPlayed && !reduceMotion
+    }
+
+    var body: some View {
+        Label {
+            Text(title)
+        } icon: {
+            Image(systemName: icon == .book ? "book" : "puzzlepiece")
+                .keyframeAnimator(initialValue: 0.0, trigger: animationTrigger) { image, amount in
+                    image
+                        .rotationEffect(.degrees(icon == .book && !reduceMotion ? amount : 0))
+                        .offset(x: icon == .puzzle && !reduceMotion ? amount : 0)
+                } keyframes: { _ in
+                    CubicKeyframe(icon == .book ? -7 : -2.5, duration: 0.11)
+                    CubicKeyframe(icon == .book ? 4 : 2.5, duration: 0.11)
+                    CubicKeyframe(icon == .book ? -1.5 : -1, duration: 0.09)
+                    CubicKeyframe(0, duration: 0.11)
+                }
+                .accessibilityHidden(true)
+        }
+        .font(DashboardFont.section)
+        .accessibilityAddTraits(.isHeader)
+        .onScrollVisibilityChange(threshold: 0.8) { headingIsVisible = $0 }
+        .task(id: shouldPlay) {
+            guard shouldPlay else { return }
+            do {
+                try await Task.sleep(for: .milliseconds(icon == .book ? 80 : 230))
+                try Task.checkCancellation()
+            } catch {
+                return
+            }
+            guard !hasPlayed else { return }
+            hasPlayed = true
+            animationTrigger.toggle()
+        }
+    }
+}
+
 struct TodayHeader: View {
     let date: Date
     let timeZone: TimeZone

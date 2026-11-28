@@ -123,6 +123,8 @@ struct Library: View {
     @State private var showsPractice = false
     @State private var showsPlayground = false
     @State private var welcomeVisible = false
+    @State private var storyIconHasPlayed = false
+    @State private var playgroundIconHasPlayed = false
     @State private var pendingGoalDay: String?
     @State private var goalCelebration: UUID?
     @State private var readingPositions: [String: Double] = [:]
@@ -215,7 +217,11 @@ struct Library: View {
         }
         .onChange(of: selection) { _, tab in
             refreshClock()
-            if tab != .today { goalCelebration = nil }
+            if tab != .today {
+                goalCelebration = nil
+                storyIconHasPlayed = false
+                playgroundIconHasPlayed = false
+            }
         }
         .onChange(of: events.first?.attemptID) { _, _ in refreshClock() }
         .onChange(of: dailyProgress) { previous, current in
@@ -430,10 +436,12 @@ struct Library: View {
                                       hasReadingPosition: (readingPositions[story.id] ?? 0) > 0,
                                       isRevision: dailyReading.isRevision,
                                       completedToday: readingCompleted(on: day),
+                                      todayIsVisible: todayIsVisible, storyIconHasPlayed: $storyIconHasPlayed,
                                       start: { openReading(storyID: story.id) }, showLibrary: { openReading() })
         } else if readingContainer != nil, !stories.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("داستان پیشنهادی امروز").font(DashboardFont.section).accessibilityAddTraits(.isHeader)
+                TodayActivityHeading(title: "داستان پیشنهادی امروز", icon: .book,
+                                     todayIsVisible: todayIsVisible, hasPlayed: $storyIconHasPlayed)
                 if dailyReading?.day == day {
                     Text("داستان امروز در دسترس نیست.").foregroundStyle(Palette.muted)
                 } else {
@@ -564,8 +572,8 @@ struct Library: View {
 
     private func playgroundEntry(_ planner: StudyPlanner, afterDailyWork: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(afterDailyWork ? "هنوز انرژی داری؟" : "زمین بازی واژه‌ها", systemImage: "puzzlepiece")
-                .font(DashboardFont.section).accessibilityAddTraits(.isHeader)
+            TodayActivityHeading(title: afterDailyWork ? "هنوز انرژی داری؟" : "زمین بازی واژه‌ها",
+                                 icon: .puzzle, todayIsVisible: todayIsVisible, hasPlayed: $playgroundIconHasPlayed)
             Text("با چند بازی کوتاه، واژه‌هایی که یاد گرفتی رو بهتر به خاطر بسپار.")
                 .font(DashboardFont.body).foregroundStyle(Palette.muted)
             Button("بریم بازی کنیم") { showsPlayground = true }
