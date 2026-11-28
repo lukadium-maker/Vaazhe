@@ -3,9 +3,9 @@
     "schemaVersion": 1,
     "source": "elfy-vocabulary-export.json",
     "vocabularyCount": 300,
-    "storyCount": 30,
-    "uniqueTargetWordsCovered": 164,
-    "coveragePercent": 54.7,
+    "storyCount": 42,
+    "uniqueTargetWordsCovered": 236,
+    "coveragePercent": 78.7,
     "notes": "All target word IDs verified against supplied vocabulary. Stories may also contain other vocabulary as supporting language; match counts are targets only. CEFR levels are editorial estimates; review by a language teacher before release."
   },
   "stories": [
@@ -1863,6 +1863,754 @@
         "en-nurse-noun",
         "en-student-noun",
         "en-guest-noun"
+      ]
+    },
+    {
+      "id": "elfy-reading-31",
+      "titleEn": "The Wrong House",
+      "titleFa": "خانهٔ اشتباهی",
+      "level": "A1",
+      "targetWords": [
+        "wrong",
+        "house",
+        "car",
+        "understand",
+        "son",
+        "run",
+        "wife"
+      ],
+      "textEn": "On Saturday, Amir and his wife, Sara, went to a birthday party with their son, Sam. Amir stopped the car in front of a white house. Sam took the gift and went to the door.\n\nAn old man opened it. “Happy birthday!” Sam said.\n\nThe man smiled. “Thank you, but my birthday is in May.”\n\nSam looked at his father. “I don’t understand.”\n\nSara checked the address on her phone. “We’re at the wrong house. The party is at number 18. This is number 16.”\n\nJust then, Sam heard his friend laugh next door. “Can I run there?” he asked.\n\n“Yes,” Sara said. “But hold the gift with both hands!”",
+      "textFa": "روز شنبه، امیر و همسرش سارا با پسرشان سام به جشن تولد رفتند. امیر ماشین را جلوی یک خانهٔ سفید نگه داشت. سام هدیه را برداشت و به طرف در رفت.\n\nپیرمردی در را باز کرد. سام گفت «تولدت مبارک!»\n\nپیرمرد لبخند زد و گفت «ممنون، ولی تولد من ماه مه است.»\n\nسام به پدرش نگاه کرد و گفت «نمی‌فهمم.»\n\nسارا نشانی را در گوشی‌اش نگاه کرد و گفت «خانه را اشتباه آمده‌ایم. جشن در خانهٔ شمارهٔ ۱۸ است. اینجا شمارهٔ ۱۶ است.»\n\nهمان موقع، سام صدای خندهٔ دوستش را از خانهٔ کناری شنید. پرسید «می‌توانم تا آنجا بدوم؟»\n\nسارا گفت «آره، ولی هدیه را با هر دو دستت بگیر!»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why did Sam go to the door?",
+          "optionsEn": [
+            "To look for his phone",
+            "To go to a birthday party",
+            "To ask for help",
+            "To bring his father a gift"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "سام فکر می‌کرد جشن تولد در همان خانه است."
+        },
+        {
+          "id": "q2",
+          "promptEn": "How did Sara find out they were at the wrong house?",
+          "optionsEn": [
+            "She checked the address on her phone.",
+            "Sam’s friend called her.",
+            "The man showed her a map.",
+            "Amir asked another neighbor."
+          ],
+          "correctIndex": 0,
+          "explanationFa": "سارا نشانی را در گوشی‌اش نگاه کرد و دید شمارهٔ خانه اشتباه است."
+        },
+        {
+          "id": "q3",
+          "promptEn": "Where was the party?",
+          "optionsEn": [
+            "At number 16",
+            "Across the street",
+            "Next door, at number 18",
+            "At the end of the street"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "جشن در خانهٔ کناری، یعنی شمارهٔ ۱۸، بود."
+        }
+      ],
+      "targetWordIds": [
+        "en-wrong-adjective",
+        "en-house-noun",
+        "en-car-noun",
+        "en-understand-verb",
+        "en-son-noun",
+        "en-run-verb",
+        "en-wife-noun"
+      ]
+    },
+    {
+      "id": "elfy-reading-32",
+      "titleEn": "The Train to the Airport",
+      "titleFa": "قطار به فرودگاه",
+      "level": "A2",
+      "targetWords": [
+        "abroad",
+        "platform",
+        "pack",
+        "cash",
+        "plane",
+        "country"
+      ],
+      "textEn": "Mina was going abroad for the first time. Her friend Leila lived in another country, and Mina was going to stay with her for a week.\n\nBefore she left home, Mina called Leila. “Do I need to pack a coat?”\n\n“No, it’s warm here,” Leila said. “But bring some cash. The little cafés near my flat don’t take cards.”\n\nAt the station, Mina waited on platform four for the train to the airport. A woman beside her looked at the station clock.\n\n“Is this the train to the airport?” the woman asked. “My plane leaves in two hours.”\n\n“Yes,” Mina said. “I’m going there, too.” When the train arrived, they found two seats together. By the time they reached the airport, Mina felt a little less nervous about her first trip.",
+      "textFa": "مینا برای اولین بار به خارج از کشور سفر می‌کرد. دوستش لیلا در کشور دیگری زندگی می‌کرد و مینا قرار بود یک هفته پیش او بماند.\n\nمینا قبل از اینکه از خانه بیرون برود به لیلا زنگ زد و پرسید «لازم است پالتو هم در چمدانم بگذارم؟»\n\nلیلا گفت «نه، اینجا هوا گرم است. ولی کمی پول نقد بیاور. کافه‌های کوچک نزدیک خانه‌ام کارت قبول نمی‌کنند.»\n\nدر ایستگاه، مینا روی سکوی چهار منتظر قطار فرودگاه بود. زنی که کنارش ایستاده بود به ساعت ایستگاه نگاه کرد.\n\nزن پرسید «این قطار به فرودگاه می‌رود؟ هواپیمایم دو ساعت دیگر پرواز می‌کند.»\n\nمینا گفت «بله، من هم دارم به فرودگاه می‌روم.» وقتی قطار رسید، دو صندلی کنار هم پیدا کردند. تا به فرودگاه برسند، دلشورهٔ مینا برای اولین سفرش کمی کمتر شده بود.",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why was Mina going abroad?",
+          "optionsEn": [
+            "To visit a friend",
+            "To start a new job",
+            "To attend a wedding",
+            "To take a class"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "مینا به دیدن دوستش لیلا می‌رفت."
+        },
+        {
+          "id": "q2",
+          "promptEn": "Why did Leila tell Mina to bring cash?",
+          "optionsEn": [
+            "Mina had lost her card.",
+            "The cafés near Leila’s flat didn’t take cards.",
+            "The train ticket machine only took cash.",
+            "Mina needed to pay for a coat."
+          ],
+          "correctIndex": 1,
+          "explanationFa": "کافه‌های کوچک نزدیک خانهٔ لیلا کارت قبول نمی‌کردند."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What did the woman want to know?",
+          "optionsEn": [
+            "When the cafés opened",
+            "Where to buy a plane ticket",
+            "Whether the train went to the airport",
+            "When Mina was coming back"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "زن می‌خواست بداند قطار به فرودگاه می‌رود یا نه."
+        }
+      ],
+      "targetWordIds": [
+        "en-abroad-adverb",
+        "en-platform-noun",
+        "en-pack-verb",
+        "en-cash-noun",
+        "en-plane-noun",
+        "en-country-noun"
+      ]
+    },
+    {
+      "id": "elfy-reading-33",
+      "titleEn": "Soup for Two",
+      "titleFa": "سوپ برای دو نفر",
+      "level": "A2",
+      "targetWords": [
+        "recipe",
+        "easy",
+        "cut",
+        "forget",
+        "finish",
+        "taste",
+        "good"
+      ],
+      "textEn": "On Sunday, Neda wanted to make her father’s tomato soup. She called him for the recipe.\n\n“It’s easy,” he said. “First, cut the tomatoes and an onion. And don’t forget the garlic.”\n\nNeda looked in the kitchen. She had tomatoes and an onion, but no garlic. “Can I make it without garlic?” she asked.\n\n“Yes,” her father said. “Call me when you finish.”\n\nHalf an hour later, Neda tried a spoonful. The soup didn’t taste quite like her father’s, but it was good.\n\nShe called him again. “I made enough for two. Do you want to come over?”\n\n“Give me ten minutes,” he said. “I’ll bring bread.”",
+      "textFa": "روز یکشنبه، ندا می‌خواست سوپ گوجه‌فرنگی پدرش را درست کند. به او زنگ زد تا دستور تهیه را بپرسد.\n\nپدرش گفت «آسان است. اول گوجه‌ها و یک پیاز را خرد کن. سیر هم یادت نرود.»\n\nندا در آشپزخانه دنبال مواد گشت. گوجه و پیاز داشت، اما سیر نداشت. پرسید «می‌شود بدون سیر درستش کنم؟»\n\nپدرش گفت «بله. وقتی کارت تمام شد، به من زنگ بزن.»\n\nنیم ساعت بعد، ندا یک قاشق از سوپ را چشید. مزه‌اش درست مثل سوپ پدرش نبود، ولی خوش‌مزه بود.\n\nدوباره به پدرش زنگ زد و گفت «به اندازهٔ دو نفر درست کردم. می‌خواهی بیایی؟»\n\nپدرش گفت «ده دقیقه به من وقت بده. نان هم می‌آورم.»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why did Neda call her father the first time?",
+          "optionsEn": [
+            "To ask for the recipe",
+            "To invite him over",
+            "To ask him to buy tomatoes",
+            "To tell him the soup was ready"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "ندا برای پرسیدن دستور تهیهٔ سوپ به پدرش زنگ زد."
+        },
+        {
+          "id": "q2",
+          "promptEn": "What didn’t Neda have?",
+          "optionsEn": [
+            "Tomatoes",
+            "Garlic",
+            "An onion",
+            "A spoon"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "ندا گوجه و پیاز داشت، اما سیر نداشت."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What did her father offer to bring?",
+          "optionsEn": [
+            "More soup",
+            "Tomatoes",
+            "Bread",
+            "An onion"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "پدر ندا گفت که نان می‌آورد."
+        }
+      ],
+      "targetWordIds": [
+        "en-recipe-noun",
+        "en-easy-adjective",
+        "en-cut-verb",
+        "en-forget-verb",
+        "en-finish-verb",
+        "en-taste-verb",
+        "en-good-adjective"
+      ]
+    },
+    {
+      "id": "elfy-reading-34",
+      "titleEn": "Can You Hear Me?",
+      "titleFa": "صدایم را می‌شنوی؟",
+      "level": "A2",
+      "targetWords": [
+        "apply",
+        "attend",
+        "arrange",
+        "partner",
+        "connect",
+        "communicate",
+        "solve"
+      ],
+      "textEn": "Ali wanted to feel more comfortable speaking English at work. When he saw a free online English class, he decided to apply. A week later, he got an email saying he could attend.\n\nIn the first class, the teacher gave each student a speaking partner. Ali and his partner, Roya, had to arrange a meeting in English. Ali could see Roya on his screen, but she couldn’t hear him.\n\nThey used the chat box to communicate. Roya typed, “Are your headphones plugged in?”\n\nAli looked down. The cable was on the desk. He took a moment to connect his headphones to the computer.\n\n“Can you hear me now?” he asked.\n\n“Yes!” Roya said. “We managed to solve our first problem in English. Now, are you free on Friday?”",
+      "textFa": "علی می‌خواست در محل کار با راحتی بیشتری انگلیسی صحبت کند. وقتی آگهی یک کلاس رایگان و آنلاین انگلیسی را دید، تصمیم گرفت برای شرکت در آن درخواست بدهد. یک هفته بعد، ایمیلی دریافت کرد که می‌گفت می‌تواند در کلاس شرکت کند.\n\nدر جلسهٔ اول، معلم برای هر زبان‌آموز یک هم‌گروهی برای تمرین مکالمه تعیین کرد. علی و هم‌گروهی‌اش، رویا، باید به انگلیسی برای یک قرار هماهنگ می‌کردند. علی رویا را روی صفحه می‌دید، اما رویا صدایش را نمی‌شنید.\n\nآن‌ها از بخش گفت‌وگوی نوشتاری برای ارتباط با هم استفاده کردند. رویا نوشت «هدفونت وصل است؟»\n\nعلی پایین را نگاه کرد. سیم روی میز بود. هدفونش را به رایانه وصل کرد.\n\nپرسید «حالا صدایم را می‌شنوی؟»\n\nرویا گفت «آره! توانستیم اولین مشکل‌مان را به انگلیسی حل کنیم. خب، جمعه وقت داری؟»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why did Ali apply for the class?",
+          "optionsEn": [
+            "To learn to fix computers",
+            "To feel more comfortable speaking English at work",
+            "To meet Roya",
+            "To become a teacher"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "علی می‌خواست در محل کار راحت‌تر انگلیسی صحبت کند."
+        },
+        {
+          "id": "q2",
+          "promptEn": "How did Ali and Roya communicate when Roya couldn’t hear him?",
+          "optionsEn": [
+            "They used the chat box",
+            "They sent emails",
+            "They called each other",
+            "They asked the teacher to speak for them"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "آن‌ها از بخش گفت‌وگوی نوشتاری استفاده کردند."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What solved the sound problem?",
+          "optionsEn": [
+            "Roya turned up the volume",
+            "Ali restarted the computer",
+            "The teacher sent a new link",
+            "Ali plugged in his headphones"
+          ],
+          "correctIndex": 3,
+          "explanationFa": "علی هدفونش را به رایانه وصل کرد."
+        }
+      ],
+      "targetWordIds": [
+        "en-apply-verb",
+        "en-attend-verb",
+        "en-arrange-verb",
+        "en-partner-noun",
+        "en-connect-verb",
+        "en-communicate-verb",
+        "en-solve-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-35",
+      "titleEn": "The Old Coffee Machine",
+      "titleFa": "قهوه‌ساز قدیمی",
+      "level": "B1",
+      "targetWords": [
+        "busy",
+        "repair",
+        "require",
+        "save",
+        "continue",
+        "deliver"
+      ],
+      "textEn": "On Monday morning, the coffee machine at Maryam’s café stopped working. The café was already busy, so she put a kettle on and offered her customers tea.\n\nAfter lunch, she took the machine to a small shop. “Can you repair it?” she asked.\n\nThe owner opened the back and looked inside. “The repair will require a new part. I can order it today.”\n\n“How much will it cost?” Maryam asked. She was trying to save enough money to paint the café before summer.\n\n“Less than a new machine,” he said. “I can deliver it on Thursday.”\n\nMaryam agreed. Until then, she decided to continue serving tea. On Thursday, when the coffee machine came back, two customers asked if the tea would still be on the menu.\n\n“Of course,” Maryam said. “I just bought a bigger kettle.”",
+      "textFa": "صبح دوشنبه، قهوه‌ساز کافهٔ مریم از کار افتاد. کافه از همان صبح شلوغ بود. مریم کتری را روی گاز گذاشت و به مشتری‌ها پیشنهاد کرد چای بخورند.\n\nبعد از ناهار، قهوه‌ساز را به تعمیرگاه کوچکی برد. پرسید «می‌توانید تعمیرش کنید؟»\n\nصاحب تعمیرگاه پشت دستگاه را باز کرد و داخلش را نگاه کرد. گفت «برای تعمیرش یک قطعهٔ جدید لازم است. می‌توانم همین امروز سفارش بدهم.»\n\nمریم پرسید «چقدر هزینه دارد؟» او داشت پول پس‌انداز می‌کرد تا قبل از تابستان کافه را رنگ کند.\n\nتعمیرکار گفت «کمتر از قیمت یک قهوه‌ساز نو. می‌توانم پنجشنبه دستگاه را به کافه بیاورم.»\n\nمریم قبول کرد و تصمیم گرفت تا آن موقع به سرو چای ادامه بدهد. پنجشنبه، وقتی قهوه‌ساز به کافه برگشت، دو نفر از مشتری‌ها پرسیدند آیا چای هنوز در منو می‌ماند.\n\nمریم گفت «البته. همین تازگی یک کتری بزرگ‌تر خریده‌ام.»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "What did Maryam offer customers when the machine stopped working?",
+          "optionsEn": [
+            "Juice",
+            "Tea",
+            "Free coffee",
+            "Cold water"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "مریم وقتی قهوه‌ساز از کار افتاد به مشتری‌ها چای پیشنهاد کرد."
+        },
+        {
+          "id": "q2",
+          "promptEn": "Why was Maryam saving money?",
+          "optionsEn": [
+            "To paint the café",
+            "To buy a new kettle",
+            "To open another café",
+            "To go on holiday"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "مریم می‌خواست پیش از تابستان کافه را رنگ کند."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What did two customers ask on Thursday?",
+          "optionsEn": [
+            "What time the café opened",
+            "How much the repair cost",
+            "Where Maryam bought the machine",
+            "Whether tea would still be on the menu"
+          ],
+          "correctIndex": 3,
+          "explanationFa": "آن‌ها پرسیدند آیا چای هنوز در منو می‌ماند."
+        }
+      ],
+      "targetWordIds": [
+        "en-busy-adjective",
+        "en-repair-verb",
+        "en-require-verb",
+        "en-save-verb",
+        "en-continue-verb",
+        "en-deliver-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-36",
+      "titleEn": "The Wallet on the Bench",
+      "titleFa": "کیف پول روی نیمکت",
+      "level": "A2",
+      "targetWords": [
+        "stranger",
+        "keep",
+        "trust",
+        "police",
+        "officer",
+        "believe"
+      ],
+      "textEn": "Reza sat on a bench at the market to tie his shoe. When he stood up, he saw a brown wallet beside him.\n\nA stranger stopped. “That’s mine,” he said.\n\nReza wasn’t sure he could trust him. “What’s inside?” he asked.\n\n“Keep it closed for a moment,” the man said. “There’s a photo of a girl with a red bicycle. She’s my daughter.”\n\nA police officer was standing nearby. Reza asked her to help. She opened the wallet and found the photo. The man showed her the same picture on his phone.\n\n“I can’t believe I left it there,” the man said as the officer handed him the wallet. “We took that photo this morning. It was her first ride without my help.”",
+      "textFa": "رضا در بازار روی نیمکتی نشست تا بند کفشش را ببندد. وقتی بلند شد، یک کیف پول قهوه‌ای کنار خودش دید.\n\nمرد غریبه‌ای ایستاد و گفت «این مال من است.»\n\nرضا مطمئن نبود می‌تواند به او اعتماد کند. پرسید «توی کیف چیست؟»\n\nمرد گفت «یک لحظه بسته نگهش دار. تویش عکس دختری با یک دوچرخهٔ قرمز است. او دختر من است.»\n\nیک مأمور پلیس همان نزدیکی ایستاده بود. رضا از او کمک خواست. مأمور کیف را باز کرد و عکس را پیدا کرد. مرد همان عکس را در گوشی‌اش به او نشان داد.\n\nوقتی مأمور کیف را به مرد پس داد، او گفت «باورم نمی‌شود آنجا جا گذاشتمش. همین امروز صبح این عکس را گرفتیم. اولین بار بود که دخترم بدون کمک من دوچرخه‌سواری کرد.»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why did Reza sit on the bench?",
+          "optionsEn": [
+            "To wait for his daughter",
+            "To look at a photo",
+            "To tie his shoe",
+            "To call the police"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "رضا نشست تا بند کفشش را ببندد."
+        },
+        {
+          "id": "q2",
+          "promptEn": "What did the man say was inside the wallet?",
+          "optionsEn": [
+            "A photo of his daughter with a red bicycle",
+            "A ticket for the market",
+            "A key to his house",
+            "A picture of a brown dog"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "مرد گفت عکس دخترش با یک دوچرخهٔ قرمز در کیف است."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What did the man show the officer on his phone?",
+          "optionsEn": [
+            "A map of the market",
+            "The same photo",
+            "A message from his daughter",
+            "A photo of the wallet"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "مرد همان عکس را در گوشی‌اش نشان داد."
+        }
+      ],
+      "targetWordIds": [
+        "en-stranger-noun",
+        "en-keep-verb",
+        "en-trust-verb",
+        "en-police-noun",
+        "en-officer-noun",
+        "en-believe-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-37",
+      "titleEn": "The Window Seat",
+      "titleFa": "صندلی کنار پنجره",
+      "level": "A2",
+      "targetWords": [
+        "hospital",
+        "headache",
+        "medicine",
+        "sometimes",
+        "call",
+        "hope"
+      ],
+      "textEn": "When Shirin arrived at the hospital to visit her brother, he was sitting up in bed. “How are you?” she asked.\n\n“I still have a headache,” he said, “but the medicine is helping.”\n\nShirin took a seat by the window. From there, she could see the park across the street. “Look,” she said. “Someone’s flying a yellow kite.”\n\nHer brother turned his head, but he couldn’t see it from his bed.\n\n“Sometimes it goes behind that tree,” Shirin said. “I’ll tell you when it comes back.”\n\nFor a minute, all they could see were leaves. Then the yellow kite rose above the tree.\n\n“There it is!” they said at the same time.\n\n“I hope it’s still there tomorrow,” her brother said. “Call me if you see it on your way here.”\n\n“I will,” Shirin said. “And I’ll save you the window seat.”",
+      "textFa": "وقتی شیرین برای دیدن برادرش به بیمارستان رسید، برادرش روی تخت نشسته بود. شیرین پرسید «حالت چطور است؟»\n\nبرادرش گفت «هنوز سردرد دارم، ولی دارو دارد اثر می‌کند.»\n\nشیرین روی صندلی کنار پنجره نشست. از آنجا پارک آن‌طرف خیابان را می‌دید. گفت «نگاه کن! یکی دارد بادبادک زردی هوا می‌کند.»\n\nبرادرش سرش را چرخاند، اما از روی تخت نمی‌توانست بادبادک را ببیند.\n\nشیرین گفت «گاهی می‌رود پشت آن درخت. وقتی دوباره پیدایش شد، بهت می‌گویم.»\n\nتا یک دقیقه فقط برگ‌ها را می‌دیدند. بعد بادبادک زرد از بالای درخت پیدا شد.\n\nهر دو هم‌زمان گفتند «آنجاست!»\n\nبرادرش گفت «امیدوارم فردا هم آنجا باشد. اگر در راه دیدیش، به من زنگ بزن.»\n\nشیرین گفت «حتماً. صندلی کنار پنجره را هم برایت نگه می‌دارم.»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why did Shirin go to the hospital?",
+          "optionsEn": [
+            "To visit her brother",
+            "To see a doctor",
+            "To buy medicine",
+            "To meet a friend"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "شیرین برای دیدن برادرش به بیمارستان رفت."
+        },
+        {
+          "id": "q2",
+          "promptEn": "What did Shirin see from the window?",
+          "optionsEn": [
+            "A red bicycle",
+            "A yellow kite",
+            "A blue car",
+            "A white bird"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "شیرین از پنجره یک بادبادک زرد دید."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What did Shirin offer to do the next day?",
+          "optionsEn": [
+            "Bring a kite",
+            "Take a photo",
+            "Save the window seat for her brother",
+            "Meet him in the park"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "شیرین گفت صندلی کنار پنجره را برای برادرش نگه می‌دارد."
+        }
+      ],
+      "targetWordIds": [
+        "en-hospital-noun",
+        "en-headache-noun",
+        "en-medicine-noun",
+        "en-sometimes-adverb",
+        "en-call-verb",
+        "en-hope-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-38",
+      "titleEn": "The Bird on the Wall",
+      "titleFa": "پرندهٔ روی دیوار",
+      "level": "A2",
+      "targetWords": [
+        "member",
+        "child",
+        "adult",
+        "allow",
+        "touch",
+        "pull",
+        "appear"
+      ],
+      "textEn": "On Saturday, Laleh took her niece Ava to the science museum. Laleh was a member, so she showed her card at the door.\n\nIn one room, a sign said, “Each child must come in with an adult.” Inside, there was a lamp, a handle, and a big white wall.\n\n“Can I touch the handle?” Ava asked.\n\n“Yes,” said a woman who worked there. “We allow visitors to try everything in this room. Go ahead and pull it.”\n\nAva pulled the handle. A small shadow began to appear on the wall. As she pulled a little farther, the shadow opened its wings.\n\n“It’s a bird!” Ava said. She moved the handle back and forth and watched the bird fly up and down.\n\n“Your turn,” she told Laleh. “Let’s see how high you can make it fly.”",
+      "textFa": "روز شنبه، لاله خواهرزاده‌اش آوا را به موزهٔ علوم برد. لاله عضو موزه بود و دم در کارت عضویتش را نشان داد.\n\nروی تابلوی یکی از اتاق‌ها نوشته بود «هر کودک باید با یک بزرگسال وارد شود.» داخل اتاق یک چراغ، یک دستگیره و یک دیوار بزرگ سفید بود.\n\nآوا پرسید «می‌توانم به دستگیره دست بزنم؟»\n\nزنی که آنجا کار می‌کرد گفت «بله. بازدیدکننده‌ها اجازه دارند همه‌چیز را در این اتاق امتحان کنند. دستگیره را بکش.»\n\nآوا دستگیره را کشید. سایهٔ کوچکی روی دیوار پیدا شد. وقتی دستگیره را کمی بیشتر کشید، سایه بال‌هایش را باز کرد.\n\nآوا گفت «یک پرنده است!» دستگیره را جلو و عقب برد و دید که پرنده بالا و پایین می‌رود.\n\nبه لاله گفت «حالا نوبت توست. ببینیم تا کجا می‌توانی پروازش بدهی.»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "What did Laleh show at the museum door?",
+          "optionsEn": [
+            "Her phone",
+            "A map",
+            "Her membership card",
+            "A photograph"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "لاله کارت عضویتش را نشان داد."
+        },
+        {
+          "id": "q2",
+          "promptEn": "What appeared when Ava pulled the handle?",
+          "optionsEn": [
+            "A light on the floor",
+            "A shadow on the wall",
+            "A picture on a screen",
+            "A door behind the lamp"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "با کشیدن دستگیره، سایه‌ای روی دیوار پیدا شد."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What did Ava ask Laleh to do at the end?",
+          "optionsEn": [
+            "Read the sign",
+            "Turn off the lamp",
+            "Find another room",
+            "Take a turn with the handle"
+          ],
+          "correctIndex": 3,
+          "explanationFa": "آوا از لاله خواست که او هم دستگیره را امتحان کند."
+        }
+      ],
+      "targetWordIds": [
+        "en-member-noun",
+        "en-child-noun",
+        "en-adult-noun",
+        "en-allow-verb",
+        "en-touch-verb",
+        "en-pull-verb",
+        "en-appear-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-39",
+      "titleEn": "Music in the Hall",
+      "titleFa": "موسیقی در راهرو",
+      "level": "A2",
+      "targetWords": [
+        "hear",
+        "listen",
+        "think",
+        "guess",
+        "certain",
+        "happen"
+      ],
+      "textEn": "After school, Yasmin went back to get her scarf. As she walked past the music room, she could hear someone playing the piano.\n\nShe stopped to listen. The player tried the same short tune three times. Each time, they stopped at the same note.\n\n“I think it’s our music teacher,” Yasmin said to her friend Omid.\n\n“Can you guess who it really is?” Omid asked.\n\n“I’m certain it’s her,” Yasmin said. “Who else would be here this late?”\n\nOmid opened the door. Mr. Nouri, who looked after the school, was sitting at the piano.\n\n“I’ve wanted to learn for years,” he said. “Your teacher showed me this tune yesterday. Want to see what will happen if I try it a little more slowly?”\n\nHe played it one more time. This time, he made it to the end. Yasmin and Omid clapped.",
+      "textFa": "بعد از مدرسه، یاسمین برگشت تا شال گردنش را بردارد. وقتی از کنار اتاق موسیقی رد می‌شد، صدای پیانو شنید.\n\nایستاد تا گوش بدهد. کسی که پیانو می‌زد، یک آهنگ کوتاه را سه بار امتحان کرد. هر بار هم روی همان نت متوقف شد.\n\nیاسمین به دوستش امید گفت «فکر می‌کنم معلم موسیقی‌مان باشد.»\n\nامید پرسید «می‌توانی حدس بزنی واقعاً چه کسی است؟»\n\nیاسمین گفت «مطمئنم خودش است. این وقت روز دیگر چه کسی ممکن است اینجا باشد؟»\n\nامید در را باز کرد. آقای نوری، سرایدار مدرسه، پشت پیانو نشسته بود.\n\nگفت «سال‌هاست دلم می‌خواهد پیانو یاد بگیرم. معلمتان دیروز این آهنگ را به من یاد داد. می‌خواهید ببینید اگر کمی آهسته‌تر بزنم چه می‌شود؟»\n\nیک بار دیگر آهنگ را نواخت. این بار تا آخرش پیش رفت. یاسمین و امید دست زدند.",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "Why did Yasmin go back to school?",
+          "optionsEn": [
+            "To meet her teacher",
+            "To get her scarf",
+            "To play the piano",
+            "To find Omid"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "یاسمین برگشت تا شال گردنش را بردارد."
+        },
+        {
+          "id": "q2",
+          "promptEn": "Who was playing the piano?",
+          "optionsEn": [
+            "The music teacher",
+            "Omid",
+            "Mr. Nouri",
+            "Another student"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "آقای نوری پشت پیانو نشسته بود."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What helped Mr. Nouri finish the tune?",
+          "optionsEn": [
+            "Playing more slowly",
+            "Choosing a new tune",
+            "Asking Yasmin to play with him",
+            "Taking a break"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "آقای نوری آهنگ را آهسته‌تر نواخت و آن را تمام کرد."
+        }
+      ],
+      "targetWordIds": [
+        "en-hear-verb",
+        "en-listen-verb",
+        "en-think-verb",
+        "en-guess-verb",
+        "en-certain-adjective",
+        "en-happen-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-40",
+      "titleEn": "A Birthday Photo",
+      "titleFa": "عکس تولد",
+      "level": "A2",
+      "targetWords": [
+        "husband",
+        "year",
+        "wish",
+        "stand",
+        "give",
+        "cry"
+      ],
+      "textEn": "On her birthday, Mina went for a walk in the park with her husband, Farid. He stopped beside a tree near the lake.\n\n“Do you remember this place?” he asked.\n\n“Of course,” Mina said. “We took a photo here the year we met.”\n\nJust then, their daughter stepped out from behind the tree. Mina thought she was still at university in another city.\n\n“I came home to wish you a happy birthday,” she said. “Now stand next to Dad. I want to take a new photo.”\n\nMina began to cry, then laughed as Farid put his arm around her.\n\n“I was going to give you a frame for the old photo,” their daughter said. “But I got one with space for two.”",
+      "textFa": "روز تولد مینا، او و همسرش فرید برای قدم زدن به پارک رفتند. فرید کنار درختی نزدیک دریاچه ایستاد.\n\nپرسید «این‌جا را یادت هست؟»\n\nمینا گفت «معلوم است. همان سالی که با هم آشنا شدیم، اینجا عکس گرفتیم.»\n\nدر همان لحظه، دخترشان از پشت درخت بیرون آمد. مینا فکر می‌کرد او هنوز در شهر دیگری، سر کلاس دانشگاه است.\n\nدخترش گفت «برگشتم تا تولدت را تبریک بگویم. حالا کنار بابا بایست. می‌خواهم یک عکس تازه بگیرم.»\n\nاشک مینا سرازیر شد. بعد، وقتی فرید دستش را دور شانهٔ او انداخت، خندید.\n\nدخترشان گفت «می‌خواستم برای عکس قدیمی یک قاب بهت بدهم. ولی قابی گرفتم که جای دو تا عکس دارد.»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "When did Mina and Farid take the old photo?",
+          "optionsEn": [
+            "On their daughter’s birthday",
+            "The year they met",
+            "Last week",
+            "On their first day at university"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "مینا و فرید همان سالی که با هم آشنا شدند آن عکس را گرفتند."
+        },
+        {
+          "id": "q2",
+          "promptEn": "Why did their daughter come home?",
+          "optionsEn": [
+            "To look for the old photo",
+            "To study for an exam",
+            "To meet a friend",
+            "To wish Mina a happy birthday"
+          ],
+          "correctIndex": 3,
+          "explanationFa": "دخترشان به خانه برگشت تا تولد مینا را تبریک بگوید."
+        },
+        {
+          "id": "q3",
+          "promptEn": "How many photos fit in the new frame?",
+          "optionsEn": [
+            "Two",
+            "One",
+            "Three",
+            "Four"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "قاب جدید جای دو عکس دارد."
+        }
+      ],
+      "targetWordIds": [
+        "en-husband-noun",
+        "en-year-noun",
+        "en-wish-verb",
+        "en-stand-verb",
+        "en-give-verb",
+        "en-cry-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-41",
+      "titleEn": "A Quiet Desk",
+      "titleFa": "یک میز در جای ساکت",
+      "level": "A2",
+      "targetWords": [
+        "boss",
+        "complain",
+        "actually",
+        "let",
+        "avoid"
+      ],
+      "textEn": "Roya worked at a desk beside the office printer. Every time someone printed a report, the machine made a loud noise. It was hard to hear customers on the phone.\n\nRoya didn’t like to complain, but after asking one customer to repeat her name three times, she spoke to her boss.\n\n“Could we move the printer?” Roya asked. “I can hardly hear my calls.”\n\n“Actually, I have the same problem in my office,” he said. “There’s a free desk by the window. I can let you use it today. Then we can find a better place for the printer.”\n\nRoya took her notebook to the new desk. Now she could avoid the noise without closing the office door. On her next call, she heard the customer’s name the first time.",
+      "textFa": "میز کار رویا کنار چاپگر دفتر بود. هر بار که کسی گزارشی چاپ می‌کرد، دستگاه صدای بلندی می‌داد. رویا به‌سختی صدای مشتری‌ها را پشت تلفن می‌شنید.\n\nرویا دوست نداشت اعتراض کند، اما وقتی مجبور شد سه بار از یکی از مشتری‌ها بخواهد اسمش را تکرار کند، با رئیسش صحبت کرد.\n\nرویا پرسید «می‌شود چاپگر را جابه‌جا کنیم؟ به‌سختی صدای مشتری‌ها را پشت تلفن می‌شنوم.»\n\nرئیسش گفت «راستش من هم در اتاقم همین مشکل را دارم. کنار پنجره یک میز خالی هست. امروز می‌توانی از آن استفاده کنی. بعد هم جای بهتری برای چاپگر پیدا می‌کنیم.»\n\nرویا دفترش را به میز جدید برد. حالا می‌توانست بدون بستن درِ دفتر از سر و صدا دور باشد. در تماس بعدی، اسم مشتری را همان بار اول شنید.",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "What made it hard for Roya to hear customers?",
+          "optionsEn": [
+            "Street traffic",
+            "The office printer",
+            "An open window",
+            "A radio"
+          ],
+          "correctIndex": 1,
+          "explanationFa": "صدای بلند چاپگر باعث می‌شد رویا صدای مشتری‌ها را به‌سختی بشنود."
+        },
+        {
+          "id": "q2",
+          "promptEn": "Where did her boss say she could work that day?",
+          "optionsEn": [
+            "At a desk by the window",
+            "In his office",
+            "At home",
+            "In the meeting room"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "رئیس رویا گفت می‌تواند از میز کنار پنجره استفاده کند."
+        },
+        {
+          "id": "q3",
+          "promptEn": "What happened on Roya’s next call?",
+          "optionsEn": [
+            "The printer stopped working",
+            "Her boss answered the phone",
+            "She heard the customer’s name the first time",
+            "The customer called back"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "رویا نام مشتری را همان بار اول شنید."
+        }
+      ],
+      "targetWordIds": [
+        "en-boss-noun",
+        "en-complain-verb",
+        "en-actually-adverb",
+        "en-let-verb",
+        "en-avoid-verb"
+      ]
+    },
+    {
+      "id": "elfy-reading-42",
+      "titleEn": "The First Fair Ball",
+      "titleFa": "اولین ضربهٔ درست",
+      "level": "A2",
+      "targetWords": [
+        "always",
+        "never",
+        "hit",
+        "mean",
+        "imagine"
+      ],
+      "textEn": "On Sundays, Leo and his aunt always played baseball in the park. His friend Darya often watched, but she had never tried to hit the ball.\n\n“Want a turn?” Leo asked, holding out the bat.\n\nDarya took it. Leo’s aunt threw the ball gently. Darya swung, and the ball rolled past a white line.\n\n“Foul ball!” Leo called.\n\n“What does ‘foul’ mean?” Darya asked.\n\n“It means the ball went outside the line,” Leo said. “Try again. Imagine you’re sending it right between those two trees.”\n\nLeo’s aunt threw the ball again. This time, it rolled straight between the trees.\n\n“That one was fair!” Leo said. “Now run!”\n\nDarya was so busy watching the ball that Leo had to say it twice.",
+      "textFa": "یکشنبه‌ها، لئو و خاله‌اش همیشه در پارک بیسبال بازی می‌کردند. دوستش دریا اغلب تماشا می‌کرد، اما تا آن روز هیچ‌وقت تلاش نکرده بود به توپ ضربه بزند.\n\nلئو چوب بیسبال را به طرفش گرفت و پرسید «می‌خواهی امتحان کنی؟»\n\nدریا چوب را گرفت. خالهٔ لئو توپ را آرام پرتاب کرد. دریا چوب را تاب داد و توپ روی زمین غلتید و از یک خط سفید گذشت.\n\nلئو صدا زد «توپ خطا!»\n\nدریا پرسید «خطا یعنی چه؟»\n\nلئو گفت «یعنی توپ از محدودهٔ خط بیرون رفته. دوباره امتحان کن. تصور کن توپ را درست از بین آن دو درخت می‌فرستی.»\n\nخالهٔ لئو دوباره توپ را پرتاب کرد. این بار توپ مستقیم از بین دو درخت گذشت.\n\nلئو گفت «این یکی درست بود! حالا بدو!»\n\nدریا آن‌قدر سرگرم تماشای توپ بود که لئو مجبور شد دوباره بگوید «بدو!»",
+      "questions": [
+        {
+          "id": "q1",
+          "promptEn": "What had Darya never tried before?",
+          "optionsEn": [
+            "Going to the park",
+            "Watching baseball",
+            "Hitting the ball",
+            "Throwing a ball to Leo"
+          ],
+          "correctIndex": 2,
+          "explanationFa": "دریا تا آن روز تلاش نکرده بود به توپ ضربه بزند."
+        },
+        {
+          "id": "q2",
+          "promptEn": "Why did Leo call the first hit a foul ball?",
+          "optionsEn": [
+            "The ball went outside the line",
+            "Darya dropped the bat",
+            "The ball went between the trees",
+            "Leo’s aunt caught the ball"
+          ],
+          "correctIndex": 0,
+          "explanationFa": "توپ از خط بیرون رفت و لئو آن را خطا اعلام کرد."
+        },
+        {
+          "id": "q3",
+          "promptEn": "Where did the ball go on Darya’s second try?",
+          "optionsEn": [
+            "Behind Leo",
+            "Into the street",
+            "Back to Leo’s aunt",
+            "Between the two trees"
+          ],
+          "correctIndex": 3,
+          "explanationFa": "توپ در تلاش دوم از بین دو درخت گذشت."
+        }
+      ],
+      "targetWordIds": [
+        "en-always-adverb",
+        "en-never-adverb",
+        "en-hit-verb",
+        "en-mean-verb",
+        "en-imagine-verb"
       ]
     }
   ]

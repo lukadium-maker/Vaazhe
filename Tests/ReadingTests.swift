@@ -52,7 +52,19 @@ final class ReadingTests: XCTestCase {
             "elfy-reading-27": "story_elfy-reading-27_cover",
             "elfy-reading-28": "story_elfy-reading-28_cover",
             "elfy-reading-29": "story_elfy-reading-29_cover",
-            "elfy-reading-30": "story_elfy-reading-30_cover"
+            "elfy-reading-30": "story_elfy-reading-30_cover",
+            "elfy-reading-31": "story_elfy-reading-31_cover",
+            "elfy-reading-32": "story_elfy-reading-32_cover",
+            "elfy-reading-33": "story_elfy-reading-33_cover",
+            "elfy-reading-34": "story_elfy-reading-34_cover",
+            "elfy-reading-35": "story_elfy-reading-35_cover",
+            "elfy-reading-36": "story_elfy-reading-36_cover",
+            "elfy-reading-37": "story_elfy-reading-37_cover",
+            "elfy-reading-38": "story_elfy-reading-38_cover",
+            "elfy-reading-39": "story_elfy-reading-39_cover",
+            "elfy-reading-40": "story_elfy-reading-40_cover",
+            "elfy-reading-41": "story_elfy-reading-41_cover",
+            "elfy-reading-42": "story_elfy-reading-42_cover"
         ]
         XCTAssertTrue(Set(expected.keys).isSubset(of: Set(stories.map(\.id))))
         for story in stories.reversed() {
@@ -64,11 +76,11 @@ final class ReadingTests: XCTestCase {
     func testBundledStoriesValidateWithVocabularyOffline() throws {
         let (stories, cards) = try load()
         let cardIDs = Set(cards.map(\.id))
-        XCTAssertEqual(stories.count, 30)
-        XCTAssertEqual(Set(stories.map(\.id)).count, 30)
-        XCTAssertEqual(stories.flatMap(\.questions).count, 90)
+        XCTAssertEqual(stories.count, 42)
+        XCTAssertEqual(Set(stories.map(\.id)).count, 42)
+        XCTAssertEqual(stories.flatMap(\.questions).count, 126)
         let targetIDs = Set(stories.flatMap(\.targetWordIds))
-        XCTAssertEqual(targetIDs.count, 164)
+        XCTAssertEqual(targetIDs.count, 236)
         XCTAssertTrue(targetIDs.isSubset(of: cardIDs))
         for story in stories {
             XCTAssertEqual(story.questions.count, 3)
@@ -83,7 +95,7 @@ final class ReadingTests: XCTestCase {
 
     func testNewStoriesLinkEveryTarget() throws {
         let (stories, _) = try load()
-        let added = Array(stories.suffix(10))
+        let added = Array(stories.dropFirst(20))
         for story in added {
             XCTAssertEqual(Set(ReadingVocabulary.matches(in: story).map(\.id)), Set(story.targetWordIds))
         }
@@ -92,7 +104,7 @@ final class ReadingTests: XCTestCase {
     func testAllStoriesBundlePersianTranslations() throws {
         let (stories, _) = try load()
         let translated = stories.filter { $0.textFa?.isEmpty == false }
-        XCTAssertEqual(translated.count, 30)
+        XCTAssertEqual(translated.count, 42)
         XCTAssertEqual(Set(translated.map(\.level)), Set(ReadingLevel.allCases))
         XCTAssertTrue(translated.allSatisfy { $0.textFa?.contains("ي") == false })
     }
@@ -133,7 +145,7 @@ final class ReadingTests: XCTestCase {
 
     func testLevelAndReadFilters() throws {
         let (stories, _) = try load()
-        for (filter, count) in [(ReadingFilter.all, 30), (.a1, 6), (.a2, 20), (.b1, 4), (.read, 0)] {
+        for (filter, count) in [(ReadingFilter.all, 42), (.a1, 7), (.a2, 30), (.b1, 5), (.read, 0)] {
             XCTAssertEqual(stories.filter { filter.includes($0, record: nil) }.count, count)
         }
         let read = ReadingRecord(read: true, bestScore: 0, recentScore: nil, attempts: 0, lastCompletion: nil)
@@ -621,11 +633,11 @@ final class ReadingTests: XCTestCase {
         let first = stories[0]
         let second = stories[1]
         let records = Dictionary(uniqueKeysWithValues: stories.enumerated().map { index, story in
-            let completion = now.addingTimeInterval(Double(index - 30) * 86_400)
+            let completion = now.addingTimeInterval(Double(index - stories.count) * 86_400)
             return (story.id, ReadingRecord(read: true, bestScore: 3, recentScore: 3,
                                             attempts: 1, lastCompletion: completion))
         })
-        XCTAssertEqual(records.count, 30)
+        XCTAssertEqual(records.count, 42)
         func pick(previous: String? = nil) -> String? {
             ReadingRecommendationEngine.recommend(stories: stories, statuses: [:], progress: [:], recalls: [],
                                                   records: records, at: now, calendar: calendar,
