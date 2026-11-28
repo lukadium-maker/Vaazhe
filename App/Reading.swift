@@ -10,6 +10,12 @@ enum ReadingLevel: String, Decodable, CaseIterable {
         case .b1: 0
         }
     }
+
+    static func suitableLevel(for vocabularySize: Int) -> Self {
+        if vocabularySize >= 90 { return .b1 }
+        if vocabularySize >= 40 { return .a2 }
+        return .a1
+    }
 }
 
 struct ReadingQuestion: Decodable, Identifiable {
@@ -292,6 +298,7 @@ enum ReadingRecommendationEngine {
         let matchingVocabularyIDs: [String]
         let score: Int
         let lessonOverlap: Int
+        let plannedOverlap: Int
 
         var explanation: String {
             matchingVocabularyIDs.isEmpty
@@ -305,14 +312,14 @@ enum ReadingRecommendationEngine {
                           records: [String: ReadingRecord], at now: Date,
                           calendar: Calendar = .current, previousStoryID: String? = nil,
                           passageIndex: ReadingPassageIndex = ReadingPassageIndex(),
-                          lessonIDs: Set<String> = []) -> Recommendation? {
+                          lessonIDs: Set<String> = [], introducedToday: Set<String> = []) -> Recommendation? {
         let recentCutoff = calendar.date(byAdding: .day, value: -7, to: now) ?? now
         let recentIDs = Set(recalls.filter { (recentCutoff...now).contains($0.date) }.map(\.cardID))
             .union(progress.filter { (recentCutoff...now).contains($0.value.introduced) }.keys)
 
         let encountered = Set(progress.filter { $0.value.introduced <= now }.keys)
         let vocabularySize = encountered.count
-        let targetLevel: ReadingLevel = vocabularySize >= 90 ? .b1 : vocabularySize >= 40 ? .a2 : .a1
+        let targetLevel = ReadingLevel.suitableLevel(for: vocabularySize)
         let allCompleted = !stories.isEmpty && stories.allSatisfy {
             let record = records[$0.id]
             return record?.completed == true && record?.lastCompletion.map { $0 <= now } != false
@@ -331,25 +338,29 @@ enum ReadingRecommendationEngine {
                 + (recentlyCompleted ? 5 : 0)
             let atLevel = story.level.beginnerPriority >= targetLevel.beginnerPriority
             let ready = atLevel && matches.count >= 3 && matches.count * 2 >= story.targetWordIds.count
-            let lessonOverlap = atLevel ? familiarity.passageIDs.intersection(lessonIDs).count : 0
+            let lessonOverlap = atLevel ? familiarity.passageIDs.intersection(introducedToday).count : 0
+            let plannedOverlap = atLevel ? familiarity.passageIDs.intersection(lessonIDs).count : 0
             let recommendation = Recommendation(storyID: story.id, matchingVocabularyIDs: matches,
                                                 score: vocabularyScore + familiarity.rankingBonus + (story.level == targetLevel ? 4 : 0) +
                                                     (targetLevel == .a1 ? story.level.beginnerPriority : 0) - penalty,
-                                                lessonOverlap: lessonOverlap)
+                                                lessonOverlap: lessonOverlap, plannedOverlap: plannedOverlap)
             return (story: story, result: recommendation, ready: ready)
         }
         let unfinished = scored.filter {
             let record = records[$0.story.id]
             return record?.completed != true || record?.lastCompletion.map { $0 > now } == true
         }
-        let ready = unfinished.filter(\.ready)
-        let suitable = ready.isEmpty ? unfinished : ready
-        let candidates = suitable.isEmpty ? scored : suitable
-        let otherStories = candidates.filter { $0.story.id != previousStoryID }
-        let pool = otherStories.isEmpty ? candidates : otherStories
-        return pool.sorted { left, right in
-            if !unfinished.isEmpty, left.result.lessonOverlap != right.result.lessonOverlap {
+        let candidates = unfinished.isEmpty ? scored : unfinished
+        return candidates.sorted { left, right in
+            if left.result.lessonOverlap != right.result.lessonOverlap {
                 return left.result.lessonOverlap > right.result.lessonOverlap
+            }
+            if !unfinished.isEmpty, left.ready != right.ready { return left.ready }
+            let leftWasYesterday = left.story.id == previousStoryID
+            let rightWasYesterday = right.story.id == previousStoryID
+            if leftWasYesterday != rightWasYesterday { return rightWasYesterday }
+            if left.result.plannedOverlap != right.result.plannedOverlap {
+                return left.result.plannedOverlap > right.result.plannedOverlap
             }
             if left.result.score != right.result.score { return left.result.score > right.result.score }
             let leftDate = records[left.story.id]?.lastCompletion ?? .distantPast

@@ -156,6 +156,8 @@ struct ReadingRecommendationCard: View {
     var isRevision = false
     var completedToday = false
     var inLibrary = false
+    var todayIsVisible = false
+    var storyIconHasPlayed: Binding<Bool> = .constant(false)
     let start: () -> Void
     var showLibrary: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -320,12 +322,20 @@ struct ReadingRecommendationCard: View {
     }
 
     private var heading: some View {
-        HStack(spacing: 6) {
-            Text(isRevision ? "مرور داستان" : "داستان پیشنهادی امروز")
-                .font(inLibrary ? HeadingFont.section : DashboardFont.section)
-                .accessibilityAddTraits(.isHeader)
-            if inLibrary && hasCover {
-                ElphyMascotView(mood: .reading, size: 36, animatesAppearance: true)
+        let title = isRevision ? "مرور داستان" : "داستان پیشنهادی امروز"
+        return Group {
+            if inLibrary {
+                HStack(spacing: 6) {
+                    Text(title)
+                        .font(HeadingFont.section)
+                        .accessibilityAddTraits(.isHeader)
+                    if hasCover {
+                        ElphyMascotView(mood: .reading, size: 36, animatesAppearance: true)
+                    }
+                }
+            } else {
+                TodayActivityHeading(title: title, icon: .book, todayIsVisible: todayIsVisible,
+                                     hasPlayed: storyIconHasPlayed)
             }
         }
     }
