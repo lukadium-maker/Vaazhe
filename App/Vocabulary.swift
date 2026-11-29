@@ -131,8 +131,11 @@ struct StudyQueue {
 
     init(cards: [Card]) { self.cards = cards }
 
-    mutating func advance(_ rating: Rating) {
-        guard !cards.isEmpty else { return }
+    var pendingRetryCount: Int { cards.count { repeated.contains($0.id) } }
+
+    @discardableResult
+    mutating func advance(_ rating: Rating) -> Bool {
+        guard !cards.isEmpty else { return false }
         let card = cards.removeFirst()
         practiced.insert(card.id)
         count += 1
@@ -141,11 +144,13 @@ struct StudyQueue {
             needsPractice.insert(card.id)
             if !cards.isEmpty, repeated.insert(card.id).inserted {
                 cards.insert(card, at: min(2, cards.count))
+                return true
             }
         } else {
             successful.insert(card.id)
             needsPractice.remove(card.id)
         }
+        return false
     }
 }
 
@@ -413,7 +418,7 @@ struct StudySession {
     private(set) var queue: StudyQueue
     private(set) var attemptID = UUID()
     private(set) var isRevealed = false
-    private(set) var lastRating: Rating?
+    private(set) var lastCardWasRequeued = false
 
     init(plan: StudyPlan) {
         self.plan = plan
@@ -435,8 +440,7 @@ struct StudySession {
         // Optional ratings give feedback within the session. Scheduled review
         // events remain the source of difficulty, mastery, and review statistics.
         if plan.mode == .scheduled { try save(card, rating, attemptID) }
-        queue.advance(rating)
-        lastRating = rating
+        lastCardWasRequeued = queue.advance(rating)
         isRevealed = false
         self.attemptID = UUID()
     }

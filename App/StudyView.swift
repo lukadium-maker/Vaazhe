@@ -47,10 +47,10 @@ struct StudyView: View {
         VStack(alignment: .leading, spacing: 22) {
             if let card = session.currentCard {
                 let attempt = session.attemptID
-                if !session.isRevealed, session.lastRating == .again {
+                if !session.isRevealed, session.lastCardWasRequeued {
                     HStack {
                         ElphyMascotView(mood: .encouraging, size: 40, animatesAppearance: true)
-                        Text("اشکالی نداره، دوباره تمرین می‌کنیم.")
+                        Text("این واژه کمی بعد دوباره می‌آید.")
                             .font(PersianFont.subheadline)
                             .foregroundStyle(Palette.muted)
                     }
@@ -162,10 +162,16 @@ private struct StudyMascotProgress: View {
         Double(queue.count) / Double(max(1, queue.count + queue.cards.count))
     }
 
+    private var queueSummary: String {
+        let remaining = "\(fa(queue.cards.count)) کارت در صف"
+        let retries = queue.pendingRetryCount
+        return retries == 0 ? remaining : "\(remaining)، شامل \(fa(retries)) تکرار"
+    }
+
     var body: some View {
         let shouldAnimate = !reduceMotion
         VStack(alignment: .leading, spacing: 4) {
-            Text("\(fa(queue.cards.count)) کارت در صف")
+            Text(queueSummary)
                 .font(PersianFont.subheadline)
                 .foregroundStyle(Palette.muted)
                 .opacity(queue.cards.isEmpty ? 0 : 1)
@@ -198,7 +204,7 @@ private struct StudyMascotProgress: View {
             .frame(height: markerSize + 7)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("پیشرفت تمرین")
-            .accessibilityValue("\(fa(Int(fraction * 100))) درصد")
+            .accessibilityValue(queue.cards.isEmpty ? "تمرین تمام شد" : "\(queueSummary)، \(fa(Int(fraction * 100))) درصد")
         }
     }
 }

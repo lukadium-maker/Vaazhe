@@ -2,13 +2,17 @@ import SwiftUI
 
 struct LearningIntroduction: View {
     private enum Step: Int, CaseIterable {
-        case welcome, word, story
+        case welcome, word, review, story, playground
+
+        var previous: Self? { Self(rawValue: rawValue - 1) }
 
         var title: String {
             switch self {
             case .welcome: "به الفی خوش اومدی"
             case .word: "یک واژه رو امتحان کن"
+            case .review: "الفی کی واژه‌ها رو مرور می‌کنه؟"
             case .story: "حالا همون واژه رو در داستان بخون"
+            case .playground: "با واژه‌هات بازی کن"
             }
         }
     }
@@ -21,6 +25,7 @@ struct LearningIntroduction: View {
     @AppStorage("slowPronunciation", store: .standard) private var slowPronunciation = false
     @State private var step: Step = .welcome
     @State private var meaningRevealed = false
+    @State private var sampleRating: Rating?
     @State private var storyMeaningVisible = false
     @State private var audioOwner = UUID()
     @State private var audioError: String?
@@ -38,7 +43,9 @@ struct LearningIntroduction: View {
                         switch step {
                         case .welcome: welcome
                         case .word: word
+                        case .review: review
                         case .story: story
+                        case .playground: playground
                         }
                     }
                     .frame(maxWidth: 480, alignment: .leading)
@@ -67,8 +74,8 @@ struct LearningIntroduction: View {
                 .accessibilityIdentifier("introduction.skip")
                 .frame(minHeight: 44)
             Spacer(minLength: 12)
-            if step != .welcome {
-                Button("قبلی") { move(to: step == .story ? .word : .welcome) }
+            if let previous = step.previous {
+                Button("قبلی") { move(to: previous) }
                     .frame(minHeight: 44)
             }
         }
@@ -125,9 +132,54 @@ struct LearningIntroduction: View {
                 }
             }
             .modifier(Panel())
-            Text("در درس واقعی، بعد از دیدن معنی می‌گی واژه رو چقدر خوب به یاد آوردی. الفی با توجه به پاسخت زمان مرور بعدی رو تنظیم می‌کنه.")
+            Text("اول سعی کن معنی رو از حافظه‌ات پیدا کنی. در درس واقعی، بعد از دیدن معنی به الفی می‌گی یادآوریش چقدر برات سخت یا آسان بود.")
                 .foregroundStyle(Palette.muted)
         }
+    }
+
+    private var review: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("هر واژه برنامهٔ مرور خودش رو داره. واژه‌ای که یادت نمیاد زودتر برمی‌گرده. اگر چند بار خوب به یادش بیاری، فاصلهٔ مرورها بیشتر می‌شه.")
+            VStack(alignment: .leading, spacing: 10) {
+                Text("برای واژهٔ تازه‌ای مثل ticket، یکی از پاسخ‌ها رو امتحان کن.")
+                    .font(PersianFont.emphasis)
+                ForEach(Rating.allCases, id: \.self) { rating in
+                    Button {
+                        sampleRating = rating
+                    } label: {
+                        Label(rating.label, systemImage: rating == sampleRating ? "checkmark.circle.fill" : "circle")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .padding(.horizontal, 12)
+                            .background(rating == sampleRating ? Palette.tint : Palette.paper,
+                                        in: RoundedRectangle(cornerRadius: 12))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Palette.sage)
+                    .accessibilityAddTraits(rating == sampleRating ? .isSelected : [])
+                }
+                if let sampleRating {
+                    Text(reviewTiming(for: sampleRating))
+                        .font(PersianFont.emphasis)
+                        .foregroundStyle(Palette.sage)
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+            }
+            .modifier(Panel())
+            Text("در بخش «امروز»، مرورهای لازم کنار واژه‌های تازه قرار می‌گیرن. وقتی مرور زیادی داری، الفی می‌تونه تعداد واژه‌های تازهٔ اون روز رو کمتر کنه.")
+                .foregroundStyle(Palette.muted)
+        }
+    }
+
+    private func reviewTiming(for rating: Rating) -> String {
+        let now = Date.now
+        let next = Schedule(due: now).rated(rating, at: now, calendar: .current)
+        if rating == .again {
+            let minutes = Int(next.due.timeIntervalSince(now) / 60)
+            return "مرور بعدی: حدود \(fa(minutes)) دقیقهٔ بعد."
+        }
+        if next.days == 1 { return "مرور بعدی: فردا." }
+        return "مرور بعدی: \(fa(next.days)) روز بعد."
     }
 
     private var story: some View {
@@ -163,8 +215,39 @@ struct LearningIntroduction: View {
                 }
             }
             .modifier(Panel())
-            Text("بعد از درس، الفی داستانی پیشنهاد می‌ده تا واژه‌هایی رو که یاد گرفتی در جمله‌های واقعی ببینی.")
+            Text("الفی دنبال داستانی هم‌سطح تو می‌گرده که واژه‌های درس امروز رو داشته باشه. می‌تونی داستان رو گوش کنی، ترجمهٔ فارسی رو ببینی و با سه پرسش درک مطلب خودت رو بسنجی.")
                 .foregroundStyle(Palette.muted)
+        }
+    }
+
+    private var playground: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("در «زمین بازی واژه‌ها»، واژه‌هایی رو که قبلاً خوندی به سه شکل تمرین می‌کنی: معنی، کاربرد و املا.")
+            ForEach(PracticeGame.allCases) { game in
+                VStack(alignment: .leading, spacing: 5) {
+                    Label(game.title, systemImage: game.icon)
+                        .font(DashboardFont.section)
+                        .foregroundStyle(Palette.sage)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(game.description)
+                    Text(gameExample(game))
+                        .font(.system(.body, design: .serif))
+                        .foregroundStyle(Palette.sage)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .environment(\.layoutDirection, .leftToRight)
+                }
+                .modifier(Panel(padding: 12, radius: 16))
+            }
+            Text("می‌تونی یک دور کوتاه بازی کنی یا سراغ واژه‌های دشوار بری. بازی‌ها تمرین اضافه‌اند و زمان مرور بعدی رو تغییر نمی‌دن.")
+                .foregroundStyle(Palette.muted)
+        }
+    }
+
+    private func gameExample(_ game: PracticeGame) -> String {
+        switch game {
+        case .matching: "ticket ↔ بلیت"
+        case .sentence: "I need a ___ for the train."
+        case .builder: "K · T · I · C · E · T → ticket"
         }
     }
 
@@ -181,8 +264,10 @@ struct LearningIntroduction: View {
     private var primaryTitle: String {
         switch step {
         case .welcome: "امتحان یک واژه"
-        case .word: meaningRevealed ? "دیدن واژه در داستان" : "نمایش معنی"
-        case .story: canStartLesson ? "شروع درس" : "رفتن به امروز"
+        case .word: meaningRevealed ? "آشنایی با مرور واژه‌ها" : "نمایش معنی"
+        case .review: "دیدن واژه در داستان"
+        case .story: "آشنایی با زمین بازی"
+        case .playground: canStartLesson ? "شروع درس" : "رفتن به امروز"
         }
     }
 
@@ -192,13 +277,17 @@ struct LearningIntroduction: View {
             move(to: .word)
         case .word:
             if meaningRevealed {
-                move(to: .story)
+                move(to: .review)
             } else {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
                     meaningRevealed = true
                 }
             }
+        case .review:
+            move(to: .story)
         case .story:
+            move(to: .playground)
+        case .playground:
             finish(canStartLesson)
         }
     }
