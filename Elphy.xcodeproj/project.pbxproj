@@ -290,8 +290,8 @@
 			files = (
 				000000000000000000000229 /* ReadingTests.swift in Sources */,
 				000000000000000000000469 /* DeveloperSimulationTests.swift in Sources */,
-				000000000000000000000969 /* PracticeTests.swift */,
-				00000000000000000000096B /* LongTermLearningTests.swift */,
+				000000000000000000000969 /* PracticeTests.swift in Sources */,
+				00000000000000000000096B /* LongTermLearningTests.swift in Sources */,
 				00000000000000000000001E /* ElphyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

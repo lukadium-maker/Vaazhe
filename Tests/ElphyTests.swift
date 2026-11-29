@@ -41,14 +41,20 @@ final class ElphyTests: XCTestCase {
         var third = card
         third.id = "third"
         var queue = StudyQueue(cards: [card, second, third])
-        queue.advance(.again)
+        XCTAssertTrue(queue.advance(.again))
         XCTAssertEqual(queue.cards.map(\.id), ["second", "third", card.id])
+        XCTAssertEqual(queue.pendingRetryCount, 1)
         queue.advance(.good)
         queue.advance(.good)
         queue.advance(.good)
         XCTAssertEqual(queue.count, 4)
+        XCTAssertEqual(queue.pendingRetryCount, 0)
         XCTAssertEqual(queue.practiced.count, 3)
         XCTAssertTrue(queue.needsPractice.isEmpty)
+
+        var lastCard = StudyQueue(cards: [card])
+        XCTAssertFalse(lastCard.advance(.again))
+        XCTAssertEqual(lastCard.pendingRetryCount, 0)
     }
 
     func testDailyPlannerOrdersDueCardsAndPrioritizesPersonalNewCards() throws {
