@@ -248,16 +248,20 @@ struct Panel: ViewModifier {
 
 struct PrimaryButton: ButtonStyle {
     var compact = false
+    var outlined = false
 
     func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: compact ? DashboardMetrics.controlRadius : 16)
         configuration.label
             .font(compact ? DashboardFont.action : PersianFont.emphasis)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 28)
             .padding(.horizontal, 12)
             .padding(.vertical, compact ? DashboardMetrics.inline : 12)
-            .foregroundStyle(Palette.buttonText)
-            .background(Palette.sage, in: RoundedRectangle(cornerRadius: compact ? DashboardMetrics.controlRadius : 16))
+            .foregroundStyle(outlined ? Palette.sage : Palette.buttonText)
+            .background(outlined ? Color.clear : Palette.sage, in: shape)
+            .overlay { shape.strokeBorder(Palette.sage, lineWidth: outlined ? 1 : 0).allowsHitTesting(false) }
+            .contentShape(shape)
             .modifier(PressFeedback(pressed: configuration.isPressed))
     }
 }
@@ -360,10 +364,14 @@ struct CardContent: View {
             .environment(\.layoutDirection, .leftToRight)
             if revealed {
                 Divider()
-                Text(card.meaningFa).font(PersianFont.meaning)
-                    .transition(reduceMotion ? .identity : .opacity.combined(with: .offset(y: 12)))
-                ForEach(card.alternativeMeaningsFa, id: \.self) { Text($0) }
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(card.meaningFa).font(PersianFont.meaning)
+                    ForEach(card.alternativeMeaningsFa, id: \.self) { Text($0) }
+                }
+                .padding(.vertical, 4)
+                .transition(reduceMotion ? .identity : .opacity.combined(with: .offset(y: 12)))
                 if !card.exampleEn.isEmpty || !card.exampleFa.isEmpty {
+                    Divider()
                     VStack(alignment: .leading, spacing: 8) {
                         if !card.exampleEn.isEmpty {
                             Text(card.exampleEn).font(.system(.title3, design: .serif))
@@ -427,9 +435,11 @@ struct CardContent: View {
                 } label: {
                     Label(accent.abbreviation, systemImage: "speaker.wave.2")
                         .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 10)
-                        .frame(minWidth: 44, minHeight: 44)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
                         .background(accent == preferredAccent ? Palette.tint : Palette.paper, in: Capsule())
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("پخش واژه با تلفظ \(accent.title)")

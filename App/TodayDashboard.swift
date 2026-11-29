@@ -19,14 +19,15 @@ struct TodayActivityHeading: View {
     }
 
     var body: some View {
+        let shouldAnimate = !reduceMotion
         Label {
             Text(title)
         } icon: {
             Image(systemName: icon == .book ? "book" : "puzzlepiece")
                 .keyframeAnimator(initialValue: 0.0, trigger: animationTrigger) { image, amount in
                     image
-                        .rotationEffect(.degrees(icon == .book && !reduceMotion ? amount : 0))
-                        .offset(x: icon == .puzzle && !reduceMotion ? amount : 0)
+                        .rotationEffect(.degrees(icon == .book && shouldAnimate ? amount : 0))
+                        .offset(x: icon == .puzzle && shouldAnimate ? amount : 0)
                 } keyframes: { _ in
                     CubicKeyframe(icon == .book ? -7 : -2.5, duration: 0.11)
                     CubicKeyframe(icon == .book ? 4 : 2.5, duration: 0.11)

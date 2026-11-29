@@ -161,6 +161,7 @@ struct ReadingRecommendationCard: View {
     let start: () -> Void
     var showLibrary: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .title3) private var storyDetailsWidth = 148.0
 
     private var completed: Bool { completedToday }
     private var hasCover: Bool { ReadingCover.assetName(for: story.id) != nil }
@@ -196,16 +197,16 @@ struct ReadingRecommendationCard: View {
                     .foregroundStyle(Palette.sage)
             }
             if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: DashboardMetrics.inline) {
-                    todayStoryDetails
-                    if hasCover {
-                        ReadingStoryCover(storyID: story.id, width: 152)
-                    }
-                }
+                stackedTodayStory
             } else {
-                HStack(alignment: .center, spacing: DashboardMetrics.group) {
-                    todayStoryDetails
-                    ReadingStoryCover(storyID: story.id, width: hasCover ? 120 : 52)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: DashboardMetrics.group) {
+                        todayStoryDetails
+                            .frame(minWidth: storyDetailsWidth, idealWidth: storyDetailsWidth,
+                                   maxWidth: .infinity, alignment: .leading)
+                        ReadingStoryCover(storyID: story.id, width: hasCover ? 140 : 52)
+                    }
+                    stackedTodayStory
                 }
             }
             ViewThatFits(in: .horizontal) {
@@ -222,6 +223,15 @@ struct ReadingRecommendationCard: View {
             }
         }
         .modifier(Panel(padding: DashboardMetrics.group, radius: DashboardMetrics.cardRadius))
+    }
+
+    private var stackedTodayStory: some View {
+        VStack(alignment: .leading, spacing: DashboardMetrics.inline) {
+            todayStoryDetails
+            if hasCover {
+                ReadingStoryCover(storyID: story.id, width: 152)
+            }
+        }
     }
 
     @ViewBuilder private var dailyReadButton: some View {
@@ -458,15 +468,17 @@ private struct ReadingPassageView: View {
                 ReadingLevelLabel(level: story.level)
                 ReadingStoryTitle(story: story).accessibilityAddTraits(.isHeader)
             }
-            if let cover = ReadingCover.assetName(for: story.id) {
-                Image(decorative: cover)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                    .allowsHitTesting(false)
+            VStack(spacing: DashboardMetrics.inline) {
+                if let cover = ReadingCover.assetName(for: story.id) {
+                    Image(decorative: cover)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .allowsHitTesting(false)
+                }
+                audioControl
             }
-            audioControl
 
             Text(linkedPassage)
                 .font(.system(.title3, design: .serif))
@@ -479,7 +491,7 @@ private struct ReadingPassageView: View {
                     definition = card
                     return .handled
                 })
-                .modifier(Panel())
+                .padding(.horizontal, 4)
 
             if let translation = story.textFa {
                 translationPanel(translation)
