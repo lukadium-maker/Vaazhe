@@ -114,6 +114,7 @@ struct Library: View {
     @AppStorage("dailyGoal") private var goal = DailyGoal.defaultValue
     @AppStorage("lastCelebratedLearningDay") private var lastCelebratedLearningDay = ""
     @AppStorage("hasFinishedIntroduction") private var hasFinishedIntroduction = false
+    @AppStorage("hasUsedStoryWordHint") private var hasUsedStoryWordHint = false
     @State private var selection: Destination = .today
     @State private var showsIntroduction = false
     @State private var startsLessonAfterIntroduction = false
@@ -125,6 +126,7 @@ struct Library: View {
     @State private var readingRecords: [String: ReadingRecord] = [:]
     @State private var showsPractice = false
     @State private var showsPlayground = false
+    @State private var selectedPlaygroundGame: PracticeGame?
     @State private var welcomeVisible = false
     @State private var storyIconHasPlayed = false
     @State private var playgroundIconHasPlayed = false
@@ -133,6 +135,7 @@ struct Library: View {
     @State private var readingPositions: [String: Double] = [:]
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(AppClock.self) private var clock
     @Environment(\.locale) private var locale
     @State private var refreshedAt: Date?
@@ -189,12 +192,12 @@ struct Library: View {
             guard canShowIntroduction, !Task.isCancelled else { return }
             showsIntroduction = true
         }
-        .sheet(isPresented: $showsPlayground) { playground }
+        .sheet(isPresented: $showsPlayground) { playground.tallOnIPad() }
         .sheet(item: $session, onDismiss: {
             presentedStudyMode = nil
             refreshDailyReading(at: clock.now, calendar: clock.calendar)
-        }) { StudyView(plan: $0) }
-        .sheet(item: $quiz) { QuizView(quiz: $0.session) }
+        }) { StudyView(plan: $0).tallOnIPad() }
+        .sheet(item: $quiz) { QuizView(quiz: $0.session).tallOnIPad() }
         .sheet(item: $reading, onDismiss: {
             refreshClock()
             refreshDailyReading(at: clock.now, calendar: clock.calendar)
@@ -209,6 +212,7 @@ struct Library: View {
                                familiarity: dailyStoryFamiliarity(for: day, introducedToday: introducedToday), initialStoryID: presentation.storyID,
                                positions: $readingPositions)
                     .modelContainer(readingContainer)
+                    .tallOnIPad()
             }
         }
         #if DEBUG
@@ -227,6 +231,7 @@ struct Library: View {
                 if isFullReset { resetIntroduction() }
             })
             .onAppear { developerMenuIsOnScreen = true }
+            .tallOnIPad()
         }
         #endif
         .task(id: readingRefreshDay) {
@@ -319,7 +324,8 @@ struct Library: View {
         if let practiceContainer {
             let planner = makePlanner(at: clock.now, recalls: events.compactMap(\.recall), calendar: clock.calendar)
             PracticePlayground(cards: cards, progress: stateByID.mapValues(\.progress),
-                               difficult: Set(planner.difficultCards.map(\.id)), container: practiceContainer)
+                               difficult: Set(planner.difficultCards.map(\.id)), container: practiceContainer,
+                               featuredGame: selectedPlaygroundGame)
         } else {
             ContentUnavailableView("زمین بازی در دسترس نیست", systemImage: "externaldrive")
                 .presentationDragIndicator(.visible)
@@ -348,6 +354,7 @@ struct Library: View {
         lastCelebratedLearningDay = ""
         selection = .today
         hasFinishedIntroduction = false
+        hasUsedStoryWordHint = false
     }
 
     private func clearReading() {
@@ -376,8 +383,21 @@ struct Library: View {
 
     private func today(at date: Date, planner: StudyPlanner, day: ReadingDay,
                        dailyProgress: DailyLearningProgress) -> some View {
+        GeometryReader { geometry in
+            let usesColumns = UIDevice.current.userInterfaceIdiom == .pad
+                && geometry.size.width >= 720 && !dynamicTypeSize.isAccessibilitySize
+            todayPage(at: date, planner: planner, day: day, dailyProgress: dailyProgress, usesColumns: usesColumns)
+        }
+    }
+
+    private func todayPage(at date: Date, planner: StudyPlanner, day: ReadingDay,
+                           dailyProgress: DailyLearningProgress, usesColumns: Bool) -> some View {
         let next = todayMessage(for: planner)
-        return Page(avoidsFloatingTabBar: true, density: .compact) {
+        let contentWidth: CGFloat = usesColumns ? 1040 : 560
+        let layout = usesColumns
+            ? AnyLayout(TodayColumns())
+            : AnyLayout(VStackLayout(alignment: .leading, spacing: DashboardMetrics.padding))
+        return Page(avoidsFloatingTabBar: true, density: .compact, contentWidth: contentWidth) {
             #if DEBUG
             if let simulation = clock.simulation {
                 Button {
@@ -391,18 +411,43 @@ struct Library: View {
             }
             #endif
 
-            TodayWelcomeCard(title: next.title, detail: next.detail, button: next.button,
-                             completed: planner.completedCoreToday, day: day, isVisible: todayIsVisible,
-                             celebration: todayIsVisible ? goalCelebration : nil, start: startNextAction)
-                .opacity(welcomeVisible || reduceMotion ? 1 : 0)
-                .offset(y: welcomeVisible || reduceMotion ? 0 : 8)
-                .onAppear {
-                    guard !welcomeVisible else { return }
-                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { welcomeVisible = true }
+            layout {
+                VStack(alignment: .leading, spacing: DashboardMetrics.padding) {
+                    TodayWelcomeCard(title: next.title, detail: next.detail, button: next.button,
+                                     completed: planner.completedCoreToday, day: day, isVisible: todayIsVisible,
+                                     celebration: todayIsVisible ? goalCelebration : nil, start: startNextAction)
+                        .opacity(welcomeVisible || reduceMotion ? 1 : 0)
+                        .offset(y: welcomeVisible || reduceMotion ? 0 : 8)
+                        .onAppear {
+                            guard !welcomeVisible else { return }
+                            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { welcomeVisible = true }
+                        }
+                    dailyPlanPanel(planner, progress: dailyProgress)
                 }
-            dailyPlanPanel(planner, progress: dailyProgress)
-            readingPanel(for: day, introducedToday: Set(planner.cardsIntroducedToday.map(\.id)))
-            playgroundEntry(planner, afterDailyWork: planner.completedCoreToday || readingCompleted(on: day))
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .topLeading)
+
+                VStack(alignment: .leading, spacing: DashboardMetrics.padding) {
+                    readingPanel(for: day, introducedToday: Set(planner.cardsIntroducedToday.map(\.id)),
+                                 fillsColumn: usesColumns)
+                    if !usesColumns {
+                        playgroundEntry(planner, afterDailyWork: planner.completedCoreToday || readingCompleted(on: day))
+                    }
+                }
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .topLeading)
+            }
+
+            if usesColumns {
+                widePlaygroundEntry
+                VStack(alignment: .leading, spacing: DashboardMetrics.group) {
+                    Label("مرور و آزمون‌های بیشتر", systemImage: "checklist")
+                        .font(DashboardFont.section)
+                        .accessibilityAddTraits(.isHeader)
+                    practiceActivities(planner)
+                        .modifier(Panel(fill: Palette.paper, padding: DashboardMetrics.padding,
+                                        radius: DashboardMetrics.cardRadius))
+                }
+                .padding(.top, DashboardMetrics.inline)
+            }
 
             if deck == nil {
                 Label("مجموعهٔ اصلی بارگیری نشد. واژه‌های شخصی در دسترس‌اند.", systemImage: "exclamationmark.circle")
@@ -410,7 +455,7 @@ struct Library: View {
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             TodayHeader(date: date, timeZone: clock.calendar.timeZone)
-                .frame(maxWidth: 560)
+                .frame(maxWidth: contentWidth)
                 .padding(.horizontal, 20)
                 .padding(.vertical, DashboardMetrics.inline)
                 .frame(maxWidth: .infinity)
@@ -458,7 +503,7 @@ struct Library: View {
     }
 
     @ViewBuilder
-    private func readingPanel(for day: ReadingDay, introducedToday: Set<String>) -> some View {
+    private func readingPanel(for day: ReadingDay, introducedToday: Set<String>, fillsColumn: Bool) -> some View {
         if readingContainer != nil, let dailyReading, dailyReading.day == day,
            let story = stories.first(where: { $0.id == dailyReading.storyID }),
            let familiarity = dailyStoryFamiliarity(for: day, introducedToday: introducedToday) {
@@ -468,6 +513,7 @@ struct Library: View {
                                       isRevision: dailyReading.isRevision,
                                       completedToday: readingCompleted(on: day),
                                       todayIsVisible: todayIsVisible, storyIconHasPlayed: $storyIconHasPlayed,
+                                      fillsColumn: fillsColumn,
                                       start: { openReading(storyID: story.id) }, showLibrary: { openReading() })
         } else if readingContainer != nil, !stories.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
@@ -579,7 +625,7 @@ struct Library: View {
             switch planner.nextAction {
             case .setGoal: selection = .settings
             case .browse: selection = .vocabulary
-            default: showsPlayground = true
+            default: openPlayground()
             }
         }
     }
@@ -607,12 +653,62 @@ struct Library: View {
                                  icon: .puzzle, todayIsVisible: todayIsVisible, hasPlayed: $playgroundIconHasPlayed)
             Text("با چند بازی کوتاه، واژه‌هایی که یاد گرفتی رو بهتر به خاطر بسپار.")
                 .font(DashboardFont.body).foregroundStyle(Palette.muted)
-            Button("بریم بازی کنیم") { showsPlayground = true }
+            Button("بریم بازی کنیم") { openPlayground() }
                 .buttonStyle(PrimaryButton(outlined: !planner.completedCoreToday))
                 .accessibilityIdentifier("playground.open")
             optionalPracticePanel(planner)
         }
         .modifier(Panel(fill: Palette.tint, padding: DashboardMetrics.group, radius: DashboardMetrics.cardRadius))
+    }
+
+    private var widePlaygroundEntry: some View {
+        VStack(alignment: .leading, spacing: DashboardMetrics.group) {
+            HStack(alignment: .firstTextBaseline) {
+                TodayActivityHeading(title: "زمین بازی واژه‌ها", icon: .puzzle,
+                                     todayIsVisible: todayIsVisible, hasPlayed: $playgroundIconHasPlayed)
+                Spacer(minLength: DashboardMetrics.inline)
+                Button("همهٔ بازی‌ها") { openPlayground() }
+                    .font(DashboardFont.action)
+                    .foregroundStyle(Palette.sage)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("playground.open")
+            }
+            Grid(horizontalSpacing: DashboardMetrics.group) {
+                GridRow {
+                    ForEach(PracticeGame.allCases) { game in
+                        let colors = Palette.practiceColors(for: game)
+                        Button {
+                            openPlayground(game)
+                        } label: {
+                            VStack(alignment: .leading, spacing: DashboardMetrics.inline) {
+                                Label(game.skill, systemImage: game.icon)
+                                    .font(DashboardFont.metadata.weight(.semibold))
+                                    .foregroundStyle(colors.accent)
+                                Text(game.title).font(DashboardFont.section)
+                                Text(game.description).font(DashboardFont.body)
+                                    .foregroundStyle(Palette.muted)
+                                Spacer(minLength: 0)
+                                Label(game.duration, systemImage: "clock")
+                                    .font(DashboardFont.metadata)
+                                    .foregroundStyle(Palette.muted)
+                            }
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .modifier(Panel(fill: colors.surface, padding: DashboardMetrics.padding,
+                                            radius: DashboardMetrics.cardRadius))
+                            .contentShape(.rect(cornerRadius: DashboardMetrics.cardRadius))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("playground.open.\(game.rawValue)")
+                    }
+                }
+            }
+        }
+    }
+
+    private func openPlayground(_ game: PracticeGame? = nil) {
+        selectedPlaygroundGame = game
+        showsPlayground = true
     }
 
     private func optionalPracticePanel(_ planner: StudyPlanner) -> some View {

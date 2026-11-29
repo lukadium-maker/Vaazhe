@@ -17,6 +17,17 @@ enum Palette {
     static let tint = adaptive(0xE1E7DA, 0x323C30)
     static let buttonText = adaptive(0xFFFFFF, 0x212B20)
 
+    static func practiceColors(for game: PracticeGame) -> (surface: Color, accent: Color) {
+        switch game {
+        case .matching:
+            (adaptive(0xE2EBDF, 0x2A3B30), adaptive(0x365C43, 0xA8D4B1))
+        case .sentence:
+            (adaptive(0xE3EAF1, 0x293844), adaptive(0x365874, 0xAECCEA))
+        case .builder:
+            (adaptive(0xF1E5D2, 0x40342A), adaptive(0x795322, 0xF2CC89))
+        }
+    }
+
     private static func adaptive(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in
             let value = traits.userInterfaceStyle == .dark ? dark : light
@@ -96,21 +107,23 @@ struct Page<Content: View>: View {
     private let avoidsFloatingTabBar: Bool
     private let readingPosition: Binding<Double>?
     private let density: Density
+    private let contentWidth: CGFloat
     let content: Content
     @State private var tabBarOverlap: CGFloat?
     init(avoidsFloatingTabBar: Bool = false, readingPosition: Binding<Double>? = nil,
-         density: Density = .standard,
+         density: Density = .standard, contentWidth: CGFloat = 560,
          @ViewBuilder content: () -> Content) {
         self.avoidsFloatingTabBar = avoidsFloatingTabBar
         self.readingPosition = readingPosition
         self.density = density
+        self.contentWidth = contentWidth
         self.content = content()
     }
 
     var body: some View {
         let scrollView = ScrollView {
             VStack(alignment: .leading, spacing: density == .compact ? DashboardMetrics.padding : 22) { content }
-                .frame(maxWidth: 560)
+                .frame(maxWidth: contentWidth)
                 .padding(.horizontal, density == .compact ? 20 : 24)
                 .padding(.top, density == .compact ? DashboardMetrics.inline : 24)
                 .padding(.bottom, density == .compact ? 20 : 24)
@@ -311,6 +324,16 @@ enum DashboardFont {
 }
 
 extension View {
+    @ViewBuilder func tallOnIPad(iPhoneDetents: Set<PresentationDetent>? = nil) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            presentationSizing(.page)
+        } else if let iPhoneDetents {
+            presentationDetents(iPhoneDetents)
+        } else {
+            self
+        }
+    }
+
     func persianNavigationTitle(_ title: String) -> some View {
         navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
@@ -457,6 +480,47 @@ struct CardContent: View {
         } catch {
             playbackError = error
         }
+    }
+}
+
+struct MascotProgressTrack: View {
+    let completed: Int
+    let total: Int
+    var markerSize: CGFloat = 38
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var fraction: Double { min(1, Double(completed) / Double(max(1, total))) }
+
+    var body: some View {
+        let shouldAnimate = !reduceMotion
+        GeometryReader { geometry in
+            let trackWidth = max(0, geometry.size.width - markerSize)
+            ZStack {
+                ZStack(alignment: .trailing) {
+                    Capsule().fill(Palette.border)
+                    Capsule().fill(Palette.sage)
+                        .frame(width: trackWidth * fraction)
+                }
+                .frame(width: trackWidth, height: 6)
+                .position(x: geometry.size.width / 2, y: markerSize + 4)
+
+                ElphyMascotView(mood: fraction == 1 ? .proud : .studying, size: markerSize)
+                    .scaleEffect(x: -1, y: 1)
+                    .keyframeAnimator(initialValue: CGFloat.zero, trigger: completed) { mascot, lift in
+                        mascot.offset(y: shouldAnimate ? lift : 0)
+                    } keyframes: { _ in
+                        CubicKeyframe(-7, duration: 0.16)
+                        CubicKeyframe(0, duration: 0.19)
+                    }
+                    .position(x: (geometry.size.width - trackWidth) / 2 + trackWidth * (1 - fraction),
+                              y: markerSize / 2)
+            }
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: fraction)
+            .environment(\.layoutDirection, .leftToRight)
+        }
+        .frame(height: markerSize + 7)
+        .accessibilityElement(children: .ignore)
+        .accessibilityValue("\(fa(Int(fraction * 100))) درصد")
     }
 }
 

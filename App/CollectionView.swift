@@ -45,7 +45,7 @@ struct CollectionView: View {
                     Button("افزودن واژه", systemImage: "plus") { adding = true }
                 }
             }
-            .sheet(isPresented: $adding) { CardEditor(item: nil) }
+            .sheet(isPresented: $adding) { CardEditor(item: nil).tallOnIPad() }
         }
     }
 
@@ -122,7 +122,7 @@ private struct DetailView: View {
             }
         }
         .persianNavigationTitle(item == nil ? "مجموعهٔ آزمایشی" : "واژهٔ شخصی")
-        .sheet(isPresented: $editing) { CardEditor(item: item) }
+        .sheet(isPresented: $editing) { CardEditor(item: item).tallOnIPad() }
         .confirmationDialog("این واژه و برنامهٔ مرور آن حذف شود؟", isPresented: $confirming, titleVisibility: .visible) {
             Button("حذف واژه", role: .destructive) {
                 guard let item else { return }

@@ -6,6 +6,7 @@ struct PracticePlayground: View {
     let progress: [String: StudyPlanner.Progress]
     let difficult: Set<String>
     let container: ModelContainer
+    var featuredGame: PracticeGame? = nil
 
     @Environment(AppClock.self) private var clock
     @Environment(\.dismiss) private var dismiss
@@ -24,23 +25,25 @@ struct PracticePlayground: View {
     var body: some View {
         NavigationStack {
             Page {
-                HStack(spacing: 12) {
-                    Heading(title: "زمین بازی واژه‌ها", subtitle: "واژه‌هایی را که یاد گرفتی با بازی‌های کوتاه تمرین کن.")
-                    ElphyMascotView(mood: .encouraging, size: 58)
+                if featuredGame == nil {
+                    HStack(spacing: 12) {
+                        Heading(title: "زمین بازی واژه‌ها", subtitle: "واژه‌هایی را که یاد گرفتی با بازی‌های کوتاه تمرین کن.")
+                        ElphyMascotView(mood: .encouraging, size: 58)
+                    }
                 }
                 practiceControls
                 if engine.encountered.isEmpty {
                     ContentUnavailableView("هنوز واژه‌ای برای بازی نداری", systemImage: "character.book.closed",
                                            description: Text("چند واژه را در بخش امروز تمرین کن و بعد برگرد."))
                 }
-                ForEach(PracticeGame.allCases) { game in
+                ForEach(featuredGame.map { [$0] } ?? PracticeGame.allCases) { game in
                     gameCard(game)
                 }
                 if storageError {
                     Text("آمار تمرین در دسترس نیست.").foregroundStyle(Palette.muted)
                 }
             }
-            .persianNavigationTitle("زمین بازی واژه‌ها")
+            .persianNavigationTitle(featuredGame?.title ?? "زمین بازی واژه‌ها")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("بستن") { dismiss() } } }
             .sheet(isPresented: $showsModes) { modeChoices }
             .fullScreenCover(item: $game) { game in
@@ -160,7 +163,7 @@ struct PracticePlayground: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .tallOnIPad(iPhoneDetents: [.medium, .large])
         .presentationDragIndicator(.visible)
     }
 
@@ -186,13 +189,14 @@ struct PracticePlayground: View {
     }
 
     private func gameCard(_ game: PracticeGame) -> some View {
+        let colors = Palette.practiceColors(for: game)
         var random = SystemRandomNumberGenerator()
         let available = !engine.round(for: game, mode: mode, difficulty: difficulty, using: &random).isEmpty
         let stats = PracticeStatistics(results: history.filter { $0.game == game && $0.date <= clock.now })
         return VStack(alignment: .leading, spacing: 10) {
             Label(game.title, systemImage: game.icon)
                 .font(HeadingFont.section)
-                .foregroundStyle(Palette.sage)
+                .foregroundStyle(colors.accent)
                 .accessibilityAddTraits(.isHeader)
             Text(game.description)
             Text("\(game.duration) · \(difficulty.title)")
@@ -205,7 +209,10 @@ struct PracticePlayground: View {
                 .frame(minHeight: 44)
             }
             if available {
-                Button("شروع بازی") { self.game = game }
+                Button("شروع بازی") {
+                    TapCue.open.play()
+                    self.game = game
+                }
                     .buttonStyle(PrimaryButton())
                     .accessibilityLabel("شروع بازی \(game.title)")
             } else {
@@ -213,7 +220,7 @@ struct PracticePlayground: View {
                     .font(PersianFont.subheadline).foregroundStyle(Palette.muted)
             }
         }
-        .modifier(Panel(fill: game == .matching ? Palette.tint : Palette.card))
+        .modifier(Panel(fill: colors.surface))
     }
 
     private func statistics(_ game: PracticeGame, stats: PracticeStatistics) -> some View {
@@ -300,8 +307,8 @@ struct PracticeGameView: View {
                             Text(game.description).font(PersianFont.subheadline)
                         }
                     }
-                    let completed = game == .matching ? matchingRound?.matched.count ?? 0 : index
-                    ProgressView(value: Double(completed), total: Double(round.count))
+                    let completed = game == .matching ? matchingRound?.matched.count ?? 0 : answers.count
+                    MascotProgressTrack(completed: completed, total: round.count)
                         .accessibilityLabel("پیشرفت دور")
                         .accessibilityValue("\(fa(completed)) از \(fa(round.count))")
                     switch game {
@@ -596,6 +603,7 @@ struct PracticeGameView: View {
     private func signal(_ correct: Bool) {
         feedback = correct
         feedbackCount += 1
+        (correct ? TapCue.correct : .retry).play()
     }
 
     private func animate(_ change: () -> Void) {
@@ -619,6 +627,7 @@ struct PracticeGameView: View {
     }
 
     private func next() {
+        TapCue.advance.play()
         if index + 1 == round.count {
             finish()
         } else {

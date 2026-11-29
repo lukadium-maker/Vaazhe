@@ -228,7 +228,7 @@ struct DailyGoalSelector: View {
                     }
                 }
             }
-            .presentationDetents([.medium, .large])
+            .tallOnIPad(iPhoneDetents: [.medium, .large])
             .presentationDragIndicator(.visible)
         }
     }
