@@ -3,6 +3,13 @@ import Foundation
 enum PracticeGame: String, CaseIterable, Identifiable, Codable {
     case matching, sentence, builder
     var id: Self { self }
+    var skill: String {
+        switch self {
+        case .matching: "معنی"
+        case .sentence: "کاربرد"
+        case .builder: "املا"
+        }
+    }
     var title: String {
         switch self {
         case .matching: "جفت واژه‌ها"

@@ -63,14 +63,7 @@ struct StudyView: View {
                         }
                     }
                 if session.isRevealed {
-                    let currentAttempt = session.attemptID
-                    Text("چقدر خوب به یاد آوردی؟").font(HeadingFont.section).accessibilityAddTraits(.isHeader)
-                    ratingButtons(attemptID: currentAttempt)
-                    if session.plan.mode != .scheduled {
-                        Text("پاسخ‌ها فقط برای همین تمرین‌اند. زمان مرور بعدی ثابت می‌ماند.")
-                            .font(PersianFont.subheadline)
-                            .foregroundStyle(Palette.muted)
-                    }
+                    ratingControls
                 } else {
                     Button("نمایش معنی") {
                         guard session.attemptID == attempt, !session.isRevealed else { return }
@@ -134,6 +127,20 @@ struct StudyView: View {
         }
     }
 
+    private var ratingControls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("چقدر خوب به یاد آوردی؟")
+                .font(HeadingFont.section)
+                .accessibilityAddTraits(.isHeader)
+            ratingButtons(attemptID: session.attemptID)
+            if session.plan.mode != .scheduled {
+                Text("پاسخ‌ها فقط برای همین تمرین‌اند. زمان مرور بعدی ثابت می‌ماند.")
+                    .font(PersianFont.subheadline)
+                    .foregroundStyle(Palette.muted)
+            }
+        }
+    }
+
     private func ratingButton(_ rating: Rating, attemptID: UUID) -> some View {
         Button(rating.label) { record(rating, attemptID: attemptID) }
             .buttonStyle(rating == .good ? AnyStudyButton.primary : .secondary)
@@ -154,13 +161,6 @@ struct StudyView: View {
 
 private struct StudyMascotProgress: View {
     let queue: StudyQueue
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private let markerSize: CGFloat = 38
-
-    private var fraction: Double {
-        Double(queue.count) / Double(max(1, queue.count + queue.cards.count))
-    }
 
     private var queueSummary: String {
         let remaining = "\(fa(queue.cards.count)) کارت در صف"
@@ -169,42 +169,15 @@ private struct StudyMascotProgress: View {
     }
 
     var body: some View {
-        let shouldAnimate = !reduceMotion
         VStack(alignment: .leading, spacing: 4) {
             Text(queueSummary)
                 .font(PersianFont.subheadline)
                 .foregroundStyle(Palette.muted)
                 .opacity(queue.cards.isEmpty ? 0 : 1)
                 .accessibilityHidden(queue.cards.isEmpty)
-            GeometryReader { geometry in
-                let trackWidth = max(0, geometry.size.width - markerSize)
-                ZStack {
-                    ZStack(alignment: .trailing) {
-                        Capsule().fill(Palette.border)
-                        Capsule().fill(Palette.sage)
-                            .frame(width: trackWidth * fraction)
-                    }
-                    .frame(width: trackWidth, height: 6)
-                    .position(x: geometry.size.width / 2, y: markerSize + 4)
-
-                    ElphyMascotView(mood: queue.cards.isEmpty ? .proud : .studying, size: markerSize)
-                        .scaleEffect(x: -1, y: 1)
-                        .keyframeAnimator(initialValue: CGFloat.zero, trigger: queue.count) { mascot, lift in
-                            mascot.offset(y: shouldAnimate ? lift : 0)
-                        } keyframes: { _ in
-                            CubicKeyframe(-7, duration: 0.16)
-                            CubicKeyframe(0, duration: 0.19)
-                        }
-                        .position(x: (geometry.size.width - trackWidth) / 2 + trackWidth * (1 - fraction),
-                                  y: markerSize / 2)
-                }
-                .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: fraction)
-                .environment(\.layoutDirection, .leftToRight)
-            }
-            .frame(height: markerSize + 7)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("پیشرفت تمرین")
-            .accessibilityValue(queue.cards.isEmpty ? "تمرین تمام شد" : "\(queueSummary)، \(fa(Int(fraction * 100))) درصد")
+            MascotProgressTrack(completed: queue.count, total: queue.count + queue.cards.count)
+                .accessibilityLabel("پیشرفت تمرین")
+                .accessibilityValue(queue.cards.isEmpty ? "تمرین تمام شد" : "\(queueSummary)، \(fa(queue.count * 100 / max(1, queue.count + queue.cards.count))) درصد")
         }
     }
 }
@@ -238,9 +211,8 @@ struct QuizView: View {
                     Text("پرسش \(fa(quiz.index + 1)) از \(fa(quiz.questions.count))")
                         .font(PersianFont.subheadline)
                         .foregroundStyle(Palette.muted)
-                    ProgressView(value: Double(quiz.index + (quiz.selected == nil ? 0 : 1)),
-                                 total: Double(quiz.questions.count))
-                        .progressViewStyle(StudyProgressStyle())
+                    MascotProgressTrack(completed: quiz.index + (quiz.selected == nil ? 0 : 1),
+                                        total: quiz.questions.count)
                         .accessibilityLabel("پیشرفت آزمون")
                     HStack {
                         Text("معنی درست را انتخاب کن.").font(HeadingFont.section)

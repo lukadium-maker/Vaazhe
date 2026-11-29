@@ -158,6 +158,7 @@ struct ReadingRecommendationCard: View {
     var inLibrary = false
     var todayIsVisible = false
     var storyIconHasPlayed: Binding<Bool> = .constant(false)
+    var fillsColumn = false
     let start: () -> Void
     var showLibrary: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -200,14 +201,13 @@ struct ReadingRecommendationCard: View {
                 stackedTodayStory
             } else {
                 ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .center, spacing: DashboardMetrics.group) {
-                        todayStoryDetails
-                            .frame(minWidth: storyDetailsWidth, idealWidth: storyDetailsWidth,
-                                   maxWidth: .infinity, alignment: .leading)
-                        ReadingStoryCover(storyID: story.id, width: hasCover ? 140 : 52)
+                    if fillsColumn && hasCover {
+                        todayStoryRow(coverWidth: 184)
                     }
+                    todayStoryRow(coverWidth: hasCover ? 140 : 52)
                     stackedTodayStory
                 }
+                .frame(maxHeight: fillsColumn ? .infinity : nil)
             }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: DashboardMetrics.group) {
@@ -223,6 +223,15 @@ struct ReadingRecommendationCard: View {
             }
         }
         .modifier(Panel(padding: DashboardMetrics.group, radius: DashboardMetrics.cardRadius))
+    }
+
+    private func todayStoryRow(coverWidth: CGFloat) -> some View {
+        HStack(alignment: .center, spacing: DashboardMetrics.group) {
+            todayStoryDetails
+                .frame(minWidth: storyDetailsWidth, idealWidth: storyDetailsWidth,
+                       maxWidth: .infinity, alignment: .leading)
+            ReadingStoryCover(storyID: story.id, width: coverWidth)
+        }
     }
 
     private var stackedTodayStory: some View {
@@ -454,6 +463,7 @@ private struct ReadingPassageView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("voice", store: .standard) private var voice = EnglishAccent.american.rawValue
     @AppStorage("slowPronunciation", store: .standard) private var slowPronunciation = false
+    @AppStorage("hasUsedStoryWordHint") private var hasUsedStoryWordHint = false
     @State private var definition: Card?
     @State private var errorMessage: String?
     @State private var savedRead = false
@@ -480,6 +490,11 @@ private struct ReadingPassageView: View {
                 audioControl
             }
 
+            if !hasUsedStoryWordHint && !familiarity.familiarPassageIDs.isEmpty {
+                Label("روی واژهٔ زیرخط‌دار بزن تا معنی و تلفظش رو ببینی.", systemImage: "hand.tap")
+                    .font(PersianFont.subheadline)
+                    .foregroundStyle(Palette.sage)
+            }
             Text(linkedPassage)
                 .font(.system(.title3, design: .serif))
                 .lineSpacing(passageLineSpacing)
@@ -487,6 +502,7 @@ private struct ReadingPassageView: View {
                 .readingEnglish()
                 .environment(\.openURL, OpenURLAction { url in
                     guard url.scheme == "elphy-word", let id = url.host, let card = cards[id] else { return .discarded }
+                    hasUsedStoryWordHint = true
                     audio.stop(for: audioOwner)
                     definition = card
                     return .handled
@@ -689,7 +705,7 @@ private struct ReadingDefinition: View {
             .persianNavigationTitle("معنی واژه")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("بستن") { dismiss() } } }
         }
-        .presentationDetents([.medium, .large])
+        .tallOnIPad(iPhoneDetents: [.medium, .large])
     }
 }
 
@@ -719,9 +735,8 @@ private struct ReadingQuizView: View {
                 let index = quiz.index
                 Text("پرسش \(fa(index + 1)) از \(fa(quiz.questions.count))")
                     .font(PersianFont.subheadline).foregroundStyle(Palette.muted)
-                ProgressView(value: Double(index + (quiz.selection == nil ? 0 : 1)),
-                             total: Double(quiz.questions.count))
-                    .progressViewStyle(StudyProgressStyle())
+                MascotProgressTrack(completed: index + (quiz.selection == nil ? 0 : 1),
+                                    total: quiz.questions.count)
                     .accessibilityLabel("پیشرفت آزمون درک مطلب")
                 Text(question.promptEn).font(.system(.title2, design: .serif).weight(.semibold))
                     .readingEnglish().accessibilityAddTraits(.isHeader)

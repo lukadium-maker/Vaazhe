@@ -69,27 +69,26 @@ struct LearningIntroduction: View {
     }
 
     private var controls: some View {
-        HStack {
-            Button("رد کردن راهنما") { finish(false) }
-                .accessibilityIdentifier("introduction.skip")
-                .frame(minHeight: 44)
-            Spacer(minLength: 12)
-            if let previous = step.previous {
-                Button("قبلی") { move(to: previous) }
+        VStack(spacing: 4) {
+            HStack {
+                Button("رد کردن راهنما") { finish(false) }
+                    .accessibilityIdentifier("introduction.skip")
                     .frame(minHeight: 44)
+                Spacer(minLength: 12)
+                if let previous = step.previous {
+                    Button("قبلی") { move(to: previous) }
+                        .frame(minHeight: 44)
+                }
             }
+            .font(PersianFont.emphasis)
+            .foregroundStyle(Palette.sage)
+            MascotProgressTrack(completed: step.rawValue + 1, total: Step.allCases.count, markerSize: 24)
+                .accessibilityLabel("مراحل راهنمای شروع")
+                .accessibilityValue("\(fa(step.rawValue + 1)) از \(fa(Step.allCases.count))")
         }
-        .font(PersianFont.emphasis)
-        .foregroundStyle(Palette.sage)
         .frame(maxWidth: 480)
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
-        .overlay(alignment: .bottom) {
-            ProgressView(value: Double(step.rawValue + 1), total: Double(Step.allCases.count))
-                .accessibilityLabel("مراحل راهنمای شروع")
-                .frame(maxWidth: 480)
-                .padding(.horizontal, 24)
-        }
         .padding(.bottom, 4)
     }
 

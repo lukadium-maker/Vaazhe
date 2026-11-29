@@ -1,5 +1,25 @@
 import SwiftUI
 
+struct TodayColumns: Layout {
+    private let spacing: CGFloat = 20
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 720
+        let column = ProposedViewSize(width: max(0, (width - spacing) / 2), height: nil)
+        let height = subviews.map { $0.sizeThatFits(column).height }.max() ?? 0
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let width = max(0, (bounds.width - spacing) / 2)
+        let column = ProposedViewSize(width: width, height: bounds.height)
+        for (index, subview) in subviews.enumerated() {
+            subview.place(at: CGPoint(x: bounds.minX + CGFloat(index) * (width + spacing), y: bounds.minY),
+                          anchor: .topLeading, proposal: column)
+        }
+    }
+}
+
 struct TodayActivityHeading: View {
     enum Icon {
         case book
@@ -274,17 +294,8 @@ struct DailyProgressMeter: View {
                     count
                 }
             }
-            GeometryReader { geometry in
-                Capsule()
-                    .fill(Palette.goalTrack)
-                    .overlay(alignment: .leading) {
-                        Capsule()
-                            .fill(Palette.sage)
-                            .frame(width: geometry.size.width * progress.fraction)
-                    }
-            }
-            .frame(height: 6)
-            .accessibilityHidden(true)
+            MascotProgressTrack(completed: progress.count, total: progress.target, markerSize: 28)
+                .accessibilityHidden(true)
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.32), value: progress)
         .overlay(alignment: .bottomTrailing) {
