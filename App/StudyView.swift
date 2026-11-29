@@ -163,6 +163,7 @@ private struct StudyMascotProgress: View {
     }
 
     var body: some View {
+        let shouldAnimate = !reduceMotion
         VStack(alignment: .leading, spacing: 4) {
             Text("\(fa(queue.cards.count)) کارت در صف")
                 .font(PersianFont.subheadline)
@@ -183,7 +184,7 @@ private struct StudyMascotProgress: View {
                     ElphyMascotView(mood: queue.cards.isEmpty ? .proud : .studying, size: markerSize)
                         .scaleEffect(x: -1, y: 1)
                         .keyframeAnimator(initialValue: CGFloat.zero, trigger: queue.count) { mascot, lift in
-                            mascot.offset(y: reduceMotion ? 0 : lift)
+                            mascot.offset(y: shouldAnimate ? lift : 0)
                         } keyframes: { _ in
                             CubicKeyframe(-7, duration: 0.16)
                             CubicKeyframe(0, duration: 0.19)

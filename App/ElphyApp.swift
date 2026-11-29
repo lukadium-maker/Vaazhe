@@ -608,7 +608,7 @@ struct Library: View {
             Text("با چند بازی کوتاه، واژه‌هایی که یاد گرفتی رو بهتر به خاطر بسپار.")
                 .font(DashboardFont.body).foregroundStyle(Palette.muted)
             Button("بریم بازی کنیم") { showsPlayground = true }
-                .buttonStyle(PrimaryButton())
+                .buttonStyle(PrimaryButton(outlined: !planner.completedCoreToday))
                 .accessibilityIdentifier("playground.open")
             optionalPracticePanel(planner)
         }
